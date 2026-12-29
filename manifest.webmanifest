@@ -1,0 +1,13 @@
+{
+  "name": "Lifeedit — Your everyday, thoughtfully organized",
+  "short_name": "Lifeedit",
+  "description": "A personal space for style, food, wellness, planning and everyday ideas.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f4ed",
+  "theme_color": "#00443c",
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,2400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#00443c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<title>lifeedit — Your everyday life, thoughtfully organized</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='13' fill='%2300443c'/%3E%3Cpath fill='%23f0d3ae' d='M47 46C40 44 29 26 18 24 8 22 4 34 7 45c3 11 13 14 23 10 8-4 13-8 18-5 4 2-1 5-7 8-8 4-13 9-10 17 2 9 11 8 16 1 5-6 4-15 8-15s2 8 1 15c-2 9 4 16 11 12 8-4 7-14 3-21-3-5-7-9-4-11 3-2 8 2 14 3 10 3 17-3 16-10-1-9-8-13-16-10-7 2-12 8-16 7-4-1-1-8 2-13 5-8 3-16-3-18-8-2-13 4-13 12 0 7 4 19-1 23Z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..800;1,9..40,300..800&family=Gloock&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#f7f4ed;
+  --cream-dark:#ede7dc;
+  --green:#183d32;
+  --forest:#0e261f;
+  --sage:#d2ded0;
+  --sage-light:#ecf2eb;
+  --ink:#1f211b;
+  --muted:#676b5f;
+  --line:rgba(24,61,50,.15);
+  --line-light:rgba(24,61,50,.07);
+  --white:#fffdfa;
+  --terracotta:#b85d43;
+  --gold:#c29c54;
+  --serif:'Gloock',Georgia,serif;
+  --sans:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+  --display:'Space Grotesk','DM Sans',sans-serif;
+  --shadow-sm:0 2px 8px rgba(24,61,50,.04);
+  --shadow-md:0 14px 34px rgba(24,61,50,.08);
+  --shadow-lg:0 24px 55px rgba(24,61,50,.12);
+  --radius:3px;
+}
+
+/* REFINED MIDNIGHT EDITORIAL DARK THEME */
+body.dark-mode {
+  --cream: #121513;
+  --cream-dark: #181d1a;
+  --green: #98bca8;
+  --forest: #0a0d0b;
+  --sage: #232c26;
+  --sage-light: #1b231f;
+  --ink: #e3e8e4;
+  --muted: #828c85;
+  --line: rgba(152, 188, 168, 0.14);
+  --line-light: rgba(152, 188, 168, 0.07);
+  --white: #171c19;
+  --terracotta: #c48270;
+  --gold: #bfa374;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+body.dark-mode header{background:rgba(18,21,19,.94)}
+body.dark-mode .app-tabs{background:rgba(152,188,168,.1)}
+body.dark-mode .tab-btn.active{color:var(--forest)}
+body.dark-mode .stamp{color:var(--forest)}
+body.dark-mode .btn{color:var(--forest)}
+body.dark-mode .btn.secondary{color:var(--green)}
+body.dark-mode .weather-pill.active{color:var(--forest)}
+body.dark-mode .filter-chip.active{color:var(--forest)}
+body.dark-mode .breathe-circle.expand{color:var(--forest)}
+body.dark-mode .toast{color:var(--forest)}
+body.dark-mode footer{background:var(--forest);color:var(--ink);border-top:1px solid var(--line)}
+body.dark-mode .footinner{border-color:var(--line)}
+body.dark-mode .quad-title[style*="#b85d43"]{color:var(--terracotta)!important}
+body.dark-mode .quad-title[style*="var(--gold)"]{color:var(--gold)!important}
+body.dark-mode img,body.dark-mode .explore-card,body.dark-mode .heroimg{filter:brightness(.88) contrast(1.04) saturate(.9);transition:filter .3s ease}
+body.dark-mode img:hover{filter:brightness(.96) saturate(1)}
+body.dark-mode input,body.dark-mode select,body.dark-mode textarea{background:#141816!important;color:var(--ink)!important;border-color:var(--line)!important}
+body.dark-mode input::placeholder,body.dark-mode textarea::placeholder{color:#5c6660!important}
+body.dark-mode .vault-popover,body.dark-mode .modal-box{background:#171c19;border-color:var(--line)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);line-height:1.6;transition:background .25s,color .25s}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1380px;margin:auto;padding:0 36px}
+.topline{height:6px;background:var(--green)}
+
+/* HEADER & MASTER NAVIGATION */
+header{position:sticky;top:0;z-index:200;background:rgba(247,244,237,.96);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);transition:background .25s}
+.nav{height:80px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--green)}
+.mark{width:42px;height:42px;display:grid;place-items:center;background:var(--green);border-radius:12px;box-shadow:0 5px 14px rgba(14,38,31,.18);flex:0 0 auto}
+.mark svg{width:29px;height:29px;display:block}
+.brandname{font-family:var(--display);font-size:29px;font-weight:700;letter-spacing:-1.8px;color:var(--ink)}
+.brand:hover .mark{transform:translateY(-1px);box-shadow:0 8px 18px rgba(14,38,31,.22)}
+.mark{transition:transform .2s,box-shadow .2s}
+
+.app-tabs{display:flex;gap:3px;background:rgba(24,61,50,.06);padding:4px;border-radius:40px}
+.tab-btn{border:0;background:transparent;padding:8px 16px;border-radius:30px;font-size:11px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--green);transition:all .2s}
+.tab-btn.active{background:var(--green);color:var(--cream)}
+.tab-btn:hover:not(.active){background:rgba(24,61,50,.04)}
+
+/* EDITORIAL VAULT POPOVER */
+.nav-actions{display:flex;align-items:center;gap:12px;position:relative}
+.vault-trigger{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  border:1px solid var(--line);
+  background:transparent;
+  color:var(--green);
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  transition:all .2s;
+}
+.vault-trigger:hover{background:var(--sage-light);border-color:var(--green)}
+.vault-popover{
+  display:none;
+  position:absolute;
+  top:calc(100% + 14px);
+  right:0;
+  width:250px;
+  background:var(--white);
+  border:1px solid var(--line);
+  box-shadow:var(--shadow-lg);
+  padding:18px;
+  border-radius:var(--radius);
+  z-index:300;
+}
+.vault-popover.open{display:block}
+.popover-eyebrow{
+  font-size:9px;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  font-weight:800;
+  color:var(--muted);
+  margin-bottom:12px;
+  display:block;
+  border-bottom:1px solid var(--line-light);
+  padding-bottom:6px;
+}
+.popover-action{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:none;
+  border:none;
+  padding:9px 0;
+  font-size:12px;
+  font-weight:600;
+  color:var(--green);
+  text-align:left;
+  cursor:pointer;
+  border-bottom:1px solid var(--line-light);
+}
+.popover-action:last-child{border-bottom:none}
+.popover-action:hover{color:var(--ink)}
+.popover-action span{font-size:10px;color:var(--muted);font-weight:normal}
+
+/* VIEW PANELS */
+.view-panel{display:none;padding:50px 0 100px}
+.view-panel.active{display:block}
+
+/* TYPOGRAPHY */
+.eyebrow{font-size:11px;letter-spacing:.24em;font-weight:800;color:var(--green);text-transform:uppercase;display:block;margin-bottom:8px}
+.headline-lg{font:clamp(46px,6vw,84px)/.96 var(--serif);letter-spacing:-.045em;color:var(--green);margin:0 0 18px}
+.subhead{color:var(--muted);font-size:15px;max-width:620px;line-height:1.75;margin:0 0 32px}
+
+/* BUTTONS */
+.btn{border:1px solid var(--green);padding:13px 24px;background:var(--green);color:var(--cream);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;border-radius:var(--radius);display:inline-flex;align-items:center;gap:8px;transition:all .2s}
+.btn:hover{filter:brightness(1.15)}
+.btn.secondary{background:transparent;color:var(--green)}
+.btn.secondary:hover{background:rgba(24,61,50,.06)}
+.btn.sm{padding:8px 15px;font-size:10px}
+.btn.danger{border-color:#b43d3d;background:transparent;color:#b43d3d}
+.btn.danger:hover{background:#b43d3d;color:#fff}
+
+/* GRIDS */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:var(--white);border:1px solid var(--line);padding:30px;position:relative;box-shadow:var(--shadow-sm);border-radius:var(--radius)}
+.card h3{font:28px var(--serif);color:var(--green);margin:0 0 10px}
+.card-header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.badge{display:inline-block;padding:4px 9px;background:var(--sage-light);color:var(--green);font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:var(--radius)}
+
+/* HERO HOMEPAGE */
+.home-hero{display:grid;grid-template-columns:1.08fr .92fr;gap:52px;align-items:center;margin-bottom:60px}
+.heroart{position:relative;min-height:500px}
+.heroimg{position:absolute;inset:0 24px 20px 0;background:linear-gradient(180deg,rgba(24,61,50,.02),rgba(24,61,50,.35)),url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=1200&q=85') center/cover;border-radius:var(--radius)}
+.frame{position:absolute;inset:15px 10px 8px 12px;border:1px solid rgba(247,244,237,.85);pointer-events:none}
+.stamp{position:absolute;right:0;bottom:0;background:var(--green);color:var(--cream);padding:18px 22px;font-size:10px;letter-spacing:.16em;line-height:1.7;text-transform:uppercase}
+
+/* TICKER */
+.editorial-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;display:flex;justify-content:space-between;gap:20px;color:var(--green);font-size:10px;letter-spacing:.22em;font-weight:800;text-transform:uppercase;margin-bottom:50px}
+
+/* STYLE STUDIO */
+.weather-selector{display:flex;gap:10px;margin-bottom:24px}
+.weather-pill{border:1px solid var(--line);background:var(--white);padding:8px 16px;border-radius:30px;font-size:11px;font-weight:700;color:var(--green);cursor:pointer;transition:all .2s}
+.weather-pill.active{background:var(--green);color:var(--cream)}
+
+.wardrobe-mixer{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin:24px 0}
+.wardrobe-slot{border:1px dashed var(--line);background:var(--cream);padding:20px;text-align:center;border-radius:var(--radius);cursor:pointer;transition:all .2s}
+.wardrobe-slot:hover{border-color:var(--green);background:var(--white)}
+.slot-tag{font-size:9px;font-weight:700;color:var(--green);letter-spacing:.12em;text-transform:uppercase}
+.slot-val{font:20px var(--serif);color:var(--ink);margin:8px 0 4px}
+.slot-detail{font-size:11px;color:var(--muted)}
+.palette-row{display:flex;gap:8px;margin-top:18px}
+.color-dot{width:30px;height:30px;border-radius:50%;border:1px solid rgba(0,0,0,.15);cursor:pointer}
+
+.style-lookbook{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:30px}
+.style-inclusive-note{font-size:13px;margin:0;max-width:760px}
+.lookbook-item{cursor:pointer}
+.lookbook-item img{width:100%;height:300px;object-fit:cover;border-radius:var(--radius);filter:saturate(.85);transition:filter .2s}
+.lookbook-item:hover img{filter:saturate(1.05)}
+.lookbook-item h4{font:22px var(--serif);margin:12px 0 2px;color:var(--green)}
+.lookbook-item p{font-size:11px;color:var(--muted);margin:0}
+
+/* FOOD STUDIO */
+.pantry-tags{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 24px}
+.filter-chip{border:1px solid var(--line);background:var(--white);padding:7px 16px;border-radius:20px;font-size:11px;font-weight:600;color:var(--green);transition:all .2s}
+.filter-chip.active{background:var(--green);color:var(--cream)}
+.recipe-card{display:flex;flex-direction:column}
+.recipe-card img{width:100%;height:210px;object-fit:cover;filter:saturate(.85);margin-bottom:14px;border-radius:var(--radius);cursor:pointer}
+.recipe-macros{display:flex;gap:18px;border-top:1px solid var(--line-light);padding-top:12px;margin-top:14px;font-size:11px;color:var(--muted);font-weight:600}
+.pairing-note{background:var(--cream);padding:12px 16px;border-left:3px solid var(--green);margin-top:14px;font-size:11px;font-style:italic;color:var(--muted)}
+
+/* WELLNESS MATRIX & BREATHWORK */
+.habit-matrix{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px}
+.habit-matrix th,.habit-matrix td{padding:13px 8px;text-align:center;border-bottom:1px solid var(--line-light)}
+.habit-matrix th:first-child,.habit-matrix td:first-child{text-align:left;font-weight:600;color:var(--green)}
+.habit-check{width:18px;height:18px;accent-color:var(--green)}
+
+.breathe-box{text-align:center;padding:35px 20px}
+.breathe-circle{width:140px;height:140px;border-radius:50%;background:var(--sage);margin:0 auto 20px;display:grid;place-items:center;color:var(--green);font:21px var(--serif);transition:transform 4s ease-in-out}
+.breathe-circle.expand{transform:scale(1.4);background:var(--green);color:var(--cream)}
+
+.water-grid{display:flex;gap:14px;align-items:center;margin:18px 0}
+.glass{width:34px;height:46px;border:2px solid var(--green);border-radius:0 0 8px 8px;cursor:pointer;position:relative;background:transparent;transition:all .2s}
+.glass.full{background:var(--green)}
+
+/* PLANNER: 7-DAY TIMELINE & EISENHOWER */
+.calendar-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;margin-bottom:34px}
+.cal-day{border:1px solid var(--line);background:var(--white);padding:16px 12px;text-align:center;border-radius:var(--radius);cursor:pointer;transition:all .2s}
+.cal-day.today{border-color:var(--green);background:var(--sage-light)}
+.cal-name{font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cal-num{font:26px var(--serif);color:var(--green);margin:4px 0}
+.cal-dot{width:6px;height:6px;border-radius:50%;background:var(--green);margin:4px auto 0;opacity:.7}
+
+.eisenhower-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:20px}
+.quadrant{border:1px solid var(--line);background:var(--white);padding:24px;min-height:230px}
+.quad-title{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;margin-bottom:14px;display:flex;justify-content:space-between}
+.task-item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line-light);font-size:13px}
+.task-item.done span{text-decoration:line-through;color:#8a948e}
+.task-item input{accent-color:var(--green)}
+.task-del{margin-left:auto;border:0;background:none;color:#999;font-size:16px}
+
+/* WEEKLY RESET */
+.reset-list{margin-top:16px}
+.reset-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line-light);font-size:13px}
+.reset-item input{accent-color:var(--green)}
+
+/* EXPLORE & HOBBIES */
+.explore-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:22px}
+.explore-card{position:relative;min-height:300px;background-size:cover;background-position:center;border-radius:var(--radius);overflow:hidden;display:flex;align-items:flex-end;padding:26px}
+.explore-card::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(14,38,31,.92) 100%)}
+.explore-content{position:relative;z-index:2;color:#fff}
+.explore-content h4{font:24px var(--serif);margin:0 0 6px}
+.explore-content p{font-size:11px;color:var(--sage);margin:0 0 12px}
+
+/* WISHLIST */
+.wishlist-item{display:grid;grid-template-columns:50px 1fr auto auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line-light)}
+.price-tag{font-weight:700;color:var(--green);font-size:14px}
+
+/* INTERACTIVE MODAL OVERLAY */
+.modal-overlay{
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(14,38,31,.65);
+  backdrop-filter:blur(6px);
+  z-index:500;
+  place-items:center;
+}
+.modal-overlay.open{display:grid}
+.modal-box{
+  background:var(--white);
+  border:1px solid var(--line);
+  width:92%;
+  max-width:580px;
+  max-height:85vh;
+  overflow-y:auto;
+  padding:36px;
+  border-radius:var(--radius);
+  position:relative;
+  box-shadow:var(--shadow-lg);
+}
+.modal-close{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:none;
+  border:0;
+  font-size:24px;
+  color:var(--green);
+  cursor:pointer;
+}
+
+/* NOTIFICATION TOAST */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--green);color:var(--cream);padding:13px 24px;font-size:12px;letter-spacing:.08em;opacity:0;transform:translateY(10px);transition:.25s ease;z-index:999;box-shadow:var(--shadow-md)}
+.toast.show{opacity:1;transform:none}
+
+/* FOOTER */
+footer{background:var(--green);color:var(--cream);padding:70px 0 45px}
+.footinner{border:1px solid rgba(247,244,237,.3);padding:38px;display:flex;justify-content:space-between;gap:25px;align-items:flex-end}
+.footbrand{font-size:42px;font-weight:700;letter-spacing:-2px}
+
+@media(max-width:980px){
+  .app-tabs{display:none}
+  .home-hero,.grid-2,.grid-3,.eisenhower-grid,.grid-4,.explore-grid,.style-lookbook{grid-template-columns:1fr}
+  .wardrobe-mixer{grid-template-columns:1fr 1fr}
+  .calendar-strip{overflow-x:auto;display:flex}
+}
+
+
+/* LIFEEDIT HOME + RESPONSIVE REFINEMENT */
+.home-extra{margin:76px 0 35px}
+.section-heading{max-width:650px;margin:0 0 28px}
+.section-heading .headline-lg{font-size:clamp(34px,5vw,54px);margin:10px 0}
+.home-feature-grid{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.feature-card{background:var(--white);border:1px solid var(--line);padding:28px;min-width:0;box-shadow:var(--shadow-sm)}
+.feature-card h3{font:26px var(--serif);margin:13px 0 8px}
+.feature-card p{color:var(--muted);font-size:13px;line-height:1.7;min-height:44px}
+.feature-highlight{background:var(--sage-light)}
+.feature-icon{display:block;font-size:25px;color:var(--terracotta);margin-bottom:17px}
+.home-input{display:block;width:100%;padding:13px 12px;margin:16px 0 12px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:13px var(--sans);border-radius:2px}
+#intentionStatus{display:block;color:var(--muted);margin-top:9px;min-height:15px}
+.home-bottom-note{margin-top:20px;padding:25px 30px;background:var(--cream-dark);display:flex;justify-content:space-between;align-items:center;gap:20px}
+.home-bottom-note h3{font:25px var(--serif);margin:8px 0 0}
+.home-bottom-note p{max-width:340px;color:var(--muted);font-size:13px;line-height:1.7}
+@media(max-width:980px){
+ .app-tabs{display:flex;order:3;width:100%;overflow-x:auto;gap:5px;padding:8px 0 3px;scrollbar-width:none}
+ .app-tabs::-webkit-scrollbar{display:none}
+ header .nav{flex-wrap:wrap;gap:8px;padding-top:10px;padding-bottom:9px}
+ .nav-actions{margin-left:auto}
+ .tab-btn{white-space:nowrap;flex:0 0 auto}
+ .home-hero{gap:25px}
+ .home-feature-grid{grid-template-columns:1fr 1fr}
+ .feature-highlight{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .wrap{width:min(100% - 30px, 1160px)}
+ header{position:sticky;top:0;z-index:50}
+ .brandname{font-size:23px}
+ .brand .mark{width:34px;height:34px}.brand .mark svg{width:24px;height:24px}
+ .app-tabs{margin:0 -15px;padding:8px 15px}
+ .tab-btn{font-size:11px;padding:9px 12px}
+ .nav-actions{gap:5px}
+ main{padding-top:20px}
+ .home-hero{grid-template-columns:1fr!important}
+ .headline-lg{font-size:clamp(39px,12vw,54px)!important;line-height:1.02}
+ .home-hero .subhead{font-size:14px;line-height:1.7}
+ .home-hero > div:first-child > div{flex-wrap:wrap}
+ .home-hero .btn{flex:1;min-width:140px;padding:12px 10px;font-size:11px}
+ .heroart{min-height:260px}
+ .editorial-strip{overflow-x:auto;white-space:nowrap;gap:22px;padding:15px 0}
+ .card{padding:19px!important;margin-bottom:18px!important}
+ #view-home .card[style*="background:var(--forest)"] > div{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 10px!important}
+ #view-home .card[style*="background:var(--forest)"] > div > div{padding:5px 2px}
+ #view-home .card[style*="background:var(--forest)"] > div > div div:last-child{font-size:25px!important}
+ .grid-2,.grid-3,.grid-4,.home-feature-grid{grid-template-columns:1fr!important}
+ .feature-highlight{grid-column:auto}
+ .feature-card{padding:22px}
+ .home-bottom-note{display:block;padding:22px}
+ .home-bottom-note p{margin-bottom:0}
+ .card-header{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
+ .card-header .headline-lg{font-size:36px!important}
+ .wardrobe-mixer{grid-template-columns:1fr!important}
+ .weather-selector{display:flex;overflow-x:auto;gap:8px;padding-bottom:8px}
+ .weather-pill{white-space:nowrap;flex:0 0 auto}
+ .calendar-strip{max-width:100%}
+ .view-panel{min-width:0}
+ .footinner{padding:22px;display:block}
+ .footbrand{font-size:34px}
+ footer{padding:40px 0 28px}
+}
+
+
+/* FINISHING DETAILS + MOBILE USABILITY */
+.today-ribbon{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 0 24px;border-bottom:1px solid var(--line);margin-bottom:38px}
+.today-ribbon .eyebrow{margin-bottom:4px}
+.today-ribbon strong{display:block;font:clamp(20px,2.5vw,28px) var(--serif);color:var(--green);font-weight:400}
+.today-date{font-size:12px;color:var(--muted);white-space:nowrap}
+.progress-overview{background:var(--white);border:1px solid var(--line);padding:24px 28px;margin:0 0 38px;box-shadow:var(--shadow-sm)}
+.progress-copy,.progress-foot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.progress-copy h3{font:25px var(--serif);color:var(--green);margin:2px 0 0}
+.progress-copy .eyebrow{margin:0;font-size:9px}
+.progress-copy>strong{font:22px var(--serif);color:var(--green);white-space:nowrap}
+.progress-track{height:8px;background:var(--sage-light);border-radius:20px;overflow:hidden;margin:18px 0 10px}
+.progress-track span{display:block;width:0;height:100%;background:var(--green);border-radius:20px;transition:width .35s ease}
+.progress-foot{font-size:10px;color:var(--muted)}
+.habit-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.habit-matrix{min-width:520px}
+input,select,textarea{max-width:100%;min-width:0}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--terracotta);outline-offset:3px}
+.card[onclick]{transition:transform .2s,box-shadow .2s}
+.card[onclick]:hover{transform:translateY(-3px);box-shadow:var(--shadow-md)}
+@media(max-width:980px){
+ .wrap{padding-left:24px;padding-right:24px}
+ .view-panel{padding-top:34px}
+ .home-feature-grid{grid-template-columns:1fr 1fr}
+ .wishlist-item{grid-template-columns:36px minmax(0,1fr) auto;gap:10px}
+ .wishlist-item .price-tag{grid-column:2;grid-row:2}
+ .wishlist-item .task-del{grid-column:3;grid-row:1/3}
+}
+@media(max-width:600px){
+ .wrap{padding-left:15px;padding-right:15px}
+ .nav{height:auto;min-height:66px;gap:8px}
+ .brand{gap:8px}
+ .brandname{font-size:22px}
+ .nav-actions{gap:6px}
+ .vault-trigger{width:35px;height:35px}
+ .app-tabs{width:calc(100% + 30px);margin:0 -15px;padding:7px 15px 5px}
+ .tab-btn{padding:8px 11px;font-size:10px;letter-spacing:.06em}
+ .today-ribbon{align-items:flex-start;flex-direction:column;gap:4px;margin-bottom:26px;padding-bottom:17px}
+ .today-date{font-size:11px}
+ .progress-overview{padding:18px;margin-bottom:28px}
+ .progress-copy h3{font-size:22px}
+ .progress-copy>strong{font-size:19px}
+ .progress-foot{font-size:9px;align-items:flex-start}
+ .home-hero{margin-bottom:34px}
+ .heroart{min-height:230px}
+ .editorial-strip{margin-bottom:30px}
+ .grid-3,.grid-2,.grid-4,.home-feature-grid,.explore-grid,.style-lookbook{grid-template-columns:minmax(0,1fr)!important;gap:14px}
+ .grid-3>.card,.grid-2>.card,.grid-4>.card{margin:0!important}
+ .card{padding:18px!important}
+ .card-header{gap:10px;margin-bottom:16px}
+ .card-header .headline-lg{font-size:clamp(31px,9vw,42px)!important}
+ .card-header>div{min-width:0}
+ .card-header .pantry-tags{margin:4px 0;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:6px}
+ .filter-chip{white-space:nowrap;flex:0 0 auto}
+ .wardrobe-mixer{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .wardrobe-slot{padding:14px 9px;min-width:0}
+ .slot-val{font-size:17px;overflow-wrap:anywhere}
+ .palette-row{flex-wrap:wrap}
+ .habit-table-wrap{margin-right:-4px}
+ .habit-matrix th,.habit-matrix td{padding:10px 7px}
+ .water-grid{gap:9px;flex-wrap:wrap}
+ .glass{width:30px;height:42px}
+ .eisenhower-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ .quadrant{min-width:0;padding:17px}
+ .quadrant form{min-width:0}
+ .quadrant form input{width:100%;min-width:0}
+ #view-wishlist form{grid-template-columns:minmax(0,1fr)!important;gap:9px!important}
+ #view-wishlist form input,#view-wishlist form select{width:100%;min-height:43px}
+ .wishlist-item{grid-template-columns:30px minmax(0,1fr) 26px;gap:9px;padding:12px 0}
+ .wishlist-item>div{min-width:0;overflow-wrap:anywhere}
+ .wishlist-item .price-tag{grid-column:2;grid-row:2}
+ .wishlist-item .task-del{grid-column:3;grid-row:1/3}
+ .modal-box{padding:25px 18px;width:calc(100% - 24px);max-height:88vh}
+ .toast{left:15px;right:15px;bottom:15px;text-align:center}
+ .footinner{padding:20px!important}
+ .home-bottom-note{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+
+/* ORGANIC FLOW — softer curves, connected shapes, and a fluid wordmark */
+:root{
+  --radius:22px;
+  --shadow-sm:0 5px 20px rgba(24,61,50,.045);
+  --shadow-md:0 18px 42px rgba(24,61,50,.085);
+  --shadow-lg:0 28px 70px rgba(24,61,50,.13);
+}
+.topline{height:4px;background:linear-gradient(90deg,#183d32 0%,#789783 48%,#c29c54 100%)}
+.brand{gap:11px}
+.mark{width:48px;height:48px;border-radius:17px 17px 17px 7px;background:linear-gradient(145deg,#285b49,#14372d);box-shadow:0 7px 18px rgba(14,38,31,.15)}
+.mark svg{width:36px;height:36px;overflow:visible}
+.brandname{font-family:var(--serif);font-size:32px;font-weight:400;letter-spacing:-1.6px}
+.brand:hover .mark{transform:translateY(-2px) rotate(-3deg)}
+.app-tabs{background:rgba(24,61,50,.055);padding:5px;border-radius:999px}
+.tab-btn{border-radius:999px}
+.view-panel{padding-top:58px}
+.headline-lg{letter-spacing:-.055em}
+.home-hero{gap:clamp(30px,5vw,76px);margin-bottom:72px}
+.heroart{min-height:520px}
+.heroimg{inset:0 18px 18px 0;border-radius:48% 48% 34px 34px / 28% 28% 34px 34px;overflow:hidden}
+.frame{inset:14px 6px 6px 12px;border-radius:48% 48% 30px 30px / 28% 28% 30px 30px}
+.stamp{border-radius:22px 22px 22px 5px;padding:20px 24px}
+.btn{border-radius:999px;padding:14px 25px;letter-spacing:.09em}
+.btn.secondary{border-radius:999px}
+.card,.feature-card,.progress-overview{border-radius:25px}
+.card{padding:32px}
+.feature-card{padding:30px;border-color:var(--line-light);border-radius:26px 26px 26px 8px;transition:transform .25s,box-shadow .25s}
+.feature-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md)}
+.feature-highlight{border-radius:26px 8px 26px 26px}
+.badge{border-radius:999px;padding:6px 11px}
+.home-input{border-radius:999px;padding:14px 18px}
+.home-bottom-note{border-radius:28px 8px 28px 28px;padding:30px 34px}
+.editorial-strip{border-top:0;border-bottom:0;background:var(--sage-light);border-radius:999px;padding:15px 24px}
+.weather-pill,.filter-chip{border-radius:999px}
+.wardrobe-slot{border-radius:22px 22px 22px 7px}
+.lookbook-item img,.recipe-card img{border-radius:24px 24px 24px 7px}
+.explore-card{border-radius:28px 28px 28px 8px}
+.cal-day{border-radius:18px}
+.progress-overview{padding:27px 30px}
+.progress-track{height:9px;border-radius:999px}
+footer{border-radius:48px 48px 0 0;margin-top:35px}
+.footinner{border-radius:28px 28px 28px 8px}
+.footbrand{font-family:var(--serif);font-weight:400;letter-spacing:-1.5px}
+.vault-trigger{border-radius:50%}
+.vault-popover,.modal-box{border-radius:24px}
+.toast{border-radius:999px}
+/* Subtle motion makes the interface feel less rigid without getting in the way. */
+@keyframes softDrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.heroart .stamp{animation:softDrift 7s ease-in-out infinite}
+@media(max-width:980px){
+ .view-panel{padding-top:40px}
+ .heroart{min-height:410px}
+ .heroimg{border-radius:44% 44% 28px 28px / 24% 24% 28px 28px}
+ .frame{border-radius:44% 44% 26px 26px / 24% 24% 26px 26px}
+}
+@media(max-width:600px){
+ .brandname{font-size:27px}
+ .brand .mark{width:41px;height:41px;border-radius:15px 15px 15px 6px}
+ .brand .mark svg{width:32px;height:32px}
+ .view-panel{padding-top:30px;padding-bottom:70px}
+ .home-hero{gap:25px;margin-bottom:42px}
+ .heroart{min-height:280px}
+ .heroimg{inset:0 12px 12px 0;border-radius:46% 46% 23px 23px / 25% 25% 23px 23px}
+ .frame{inset:9px 3px 3px 8px;border-radius:46% 46% 21px 21px / 25% 25% 21px 21px}
+ .stamp{padding:13px 16px;border-radius:17px 17px 17px 5px;font-size:9px}
+ .editorial-strip{border-radius:18px;padding:13px 17px}
+ .card,.feature-card,.progress-overview{border-radius:21px}
+ .home-bottom-note{border-radius:22px 7px 22px 22px}
+ footer{border-radius:30px 30px 0 0}
+ .footinner{border-radius:22px 22px 22px 7px}
+}
+@media(prefers-reduced-motion:reduce){.heroart .stamp{animation:none}}
+
+/* LIFEEDIT BRAND REFRESH — inspired by the soft, sculptural reference mark */
+:root{
+  --green:#00483f;
+  --forest:#00362f;
+  --cream:#f7f1e7;
+  --cream-dark:#eee4d5;
+  --sage:#d7e1d8;
+  --sage-light:#edf2ec;
+  --gold:#d4ad7c;
+  --line:rgba(0,72,63,.14);
+  --line-light:rgba(0,72,63,.07);
+}
+.mark{width:54px;height:54px;border-radius:11px;background:#00483f;box-shadow:0 7px 18px rgba(0,54,47,.13);}
+.mark svg{width:43px;height:43px;display:block;}
+.brand{gap:13px;}
+.brandname{font-family:var(--sans);font-size:28px;font-weight:700;letter-spacing:-1.7px;color:var(--green);}
+.brand:hover .mark{transform:translateY(-2px) rotate(-2deg);box-shadow:0 10px 22px rgba(0,54,47,.18);}
+.topline{height:4px;background:#00483f;}
+.btn,.tab-btn.active{background:var(--green);border-color:var(--green);}
+@media(max-width:600px){.brand .mark{width:43px;height:43px;border-radius:9px}.brand .mark svg{width:35px;height:35px}.brandname{font-size:25px}}
+
+
+
+/* LIFEEDIT POLISH PASS — fluid layout, calmer rhythm, and resilient small screens */
+:root{
+  --green:#00483f; --forest:#00362f; --cream:#f8f4eb; --cream-dark:#eee7db;
+  --sage:#d9e3d8; --sage-light:#eef3ed; --gold:#d6b184;
+  --line:rgba(0,72,63,.13); --line-light:rgba(0,72,63,.065);
+  --radius:26px;
+}
+html{min-height:100%;overflow-x:hidden;scroll-padding-top:110px}
+body{min-height:100vh;overflow-x:hidden;background:
+  radial-gradient(ellipse at 8% 14%,rgba(217,227,216,.32),transparent 27rem),
+  radial-gradient(ellipse at 94% 42%,rgba(214,177,132,.10),transparent 25rem),var(--cream)}
+main{display:block;min-height:55vh;padding-bottom:clamp(36px,6vw,88px)}
+.wrap{width:min(100% - 64px,1380px);padding-left:0;padding-right:0}
+header{background:rgba(248,244,235,.91);backdrop-filter:blur(22px) saturate(1.2)}
+.nav{min-height:82px;height:auto;padding-top:10px;padding-bottom:10px}
+.mark{border-radius:18px 18px 18px 7px;box-shadow:0 8px 20px rgba(0,54,47,.15)}
+.brandname{letter-spacing:-1.3px}
+.app-tabs{max-width:100%;scrollbar-width:none}
+.app-tabs::-webkit-scrollbar{display:none}
+.tab-btn{letter-spacing:.065em}
+.tab-btn:focus-visible,.vault-trigger:focus-visible,.btn:focus-visible{outline-offset:4px}
+.view-panel{padding-top:clamp(34px,4vw,58px);padding-bottom:clamp(56px,7vw,100px);animation:panelArrive .35s ease both}
+@keyframes panelArrive{from{opacity:.55;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.headline-lg{line-height:1.02}
+.subhead{max-width:660px}
+.home-hero{grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);gap:clamp(28px,5vw,76px)}
+.heroart{min-width:0}
+.heroimg{background-position:center;background-size:cover}
+.stamp{box-shadow:0 14px 30px rgba(0,35,30,.18)}
+.editorial-strip{overflow:hidden;align-items:center;flex-wrap:wrap;justify-content:space-around;gap:12px 24px;letter-spacing:.14em}
+.card,.feature-card,.progress-overview{box-shadow:0 7px 26px rgba(0,48,41,.045);border-color:var(--line-light)}
+.card{border-radius:28px 28px 28px 9px}
+.card h3{line-height:1.15}
+.feature-card{display:flex;flex-direction:column;align-items:flex-start;min-height:100%;border-radius:28px 28px 28px 8px}
+.feature-card p{min-height:0;flex:1}
+.feature-card .btn{margin-top:8px}
+.feature-highlight{background:linear-gradient(145deg,var(--sage-light),var(--white));border-radius:28px 8px 28px 28px}
+.home-bottom-note{border-radius:28px 8px 28px 28px}
+.progress-overview{border-radius:28px;padding:clamp(20px,3vw,30px)}
+.weather-selector,.pantry-tags{max-width:100%;overflow-x:auto;scrollbar-width:none}
+.weather-selector::-webkit-scrollbar,.pantry-tags::-webkit-scrollbar{display:none}
+.wardrobe-slot{min-width:0;overflow-wrap:anywhere}
+.style-lookbook{align-items:stretch}
+.lookbook-item{min-width:0;overflow:hidden;border-radius:26px 26px 26px 8px}
+.lookbook-item img{width:100%;aspect-ratio:4/4.4;object-fit:cover;display:block;transition:transform .45s ease}
+.lookbook-item:hover img{transform:scale(1.035)}
+.lookbook-item h4,.lookbook-item p{padding-left:4px;padding-right:4px}
+.recipe-card,.explore-card{min-width:0;overflow:hidden}
+.recipe-card img{width:100%;height:220px;object-fit:cover;display:block}
+input,textarea,select{width:auto;max-width:100%}
+textarea{resize:vertical}
+button{ -webkit-tap-highlight-color:transparent }
+button:disabled{cursor:not-allowed;opacity:.55}
+footer{position:relative;clear:both;width:100%;margin-top:0;border-radius:54px 54px 0 0;overflow:hidden}
+.footinner{align-items:center}
+.footinner>div{min-width:0}
+.toast{max-width:min(440px,calc(100vw - 30px));z-index:1000}
+.modal-overlay{padding:16px;overscroll-behavior:contain}
+.modal-box{max-width:680px;max-height:min(88dvh,900px);overflow-y:auto;overscroll-behavior:contain}
+/* Prevent long content and embedded controls from stretching the document sideways. */
+.view-panel,.view-panel>* , .card,.feature-card,.quadrant,.wishlist-item{min-width:0}
+.view-panel img{max-width:100%}
+.habit-table-wrap,.calendar-strip,.app-tabs{overscroll-behavior-inline:contain}
+@media(max-width:1180px){
+ .wrap{width:min(100% - 48px,1380px)}
+ .nav{flex-wrap:wrap;gap:9px 18px}
+ .brand{margin-right:auto}
+ .nav-actions{margin-left:0}
+ .app-tabs{order:3;width:100%;justify-content:flex-start;overflow-x:auto;padding:6px 2px 4px}
+ .home-hero{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr)}
+ .home-feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .feature-highlight{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 34px)}
+ header{position:sticky;top:0}
+ .nav{min-height:0;padding:9px 0 7px;gap:7px 12px}
+ .brand{gap:9px}
+ .brand .mark{width:42px;height:42px;border-radius:14px 14px 14px 6px}
+ .brand .mark svg{width:33px;height:33px}
+ .brandname{font-size:26px}
+ .nav-actions{gap:6px}
+ .vault-trigger{width:37px;height:37px}
+ .app-tabs{margin:0 -17px;width:calc(100% + 34px);padding:7px 17px 5px;gap:4px}
+ .tab-btn{font-size:10px;padding:9px 12px}
+ .view-panel{padding-top:28px;padding-bottom:54px}
+ .today-ribbon{margin-bottom:27px}
+ .home-hero{grid-template-columns:1fr;gap:24px;margin-bottom:34px}
+ .home-hero>div:first-child{min-width:0}
+ .headline-lg{font-size:clamp(42px,11vw,62px)!important}
+ .home-hero .btn{min-height:44px}
+ .heroart{min-height:clamp(230px,64vw,360px);width:100%}
+ .heroimg{inset:0 12px 12px 0;border-radius:48% 48% 26px 26px / 25% 25% 26px 26px}
+ .frame{inset:9px 3px 3px 8px;border-radius:48% 48% 23px 23px / 25% 25% 23px 23px}
+ .stamp{padding:12px 15px;font-size:9px}
+ .editorial-strip{display:grid;grid-template-columns:1fr 1fr;border-radius:20px;margin-bottom:27px;padding:14px 17px;font-size:9px;letter-spacing:.1em}
+ .editorial-strip span{white-space:normal}
+ .home-feature-grid{grid-template-columns:1fr 1fr;gap:12px}
+ .feature-card{padding:20px;min-height:0}
+ .feature-card h3{font-size:23px}
+ .home-bottom-note{padding:22px;display:block}
+ .home-bottom-note p{margin-bottom:0}
+ .progress-copy{align-items:flex-start}
+ .progress-copy h3{font-size:22px}
+ .progress-foot{font-size:10px}
+ .grid-3,.grid-2,.grid-4,.style-lookbook,.explore-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:13px}
+ .card{padding:20px!important}
+ .card-header{align-items:flex-start;gap:13px;flex-wrap:wrap}
+ .card-header>div{width:100%}
+ .card-header .headline-lg{font-size:clamp(34px,8vw,46px)!important}
+ .wardrobe-mixer{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
+ .wardrobe-slot{padding:15px 10px}
+ .slot-val{font-size:17px;line-height:1.2}
+ .lookbook-item img{aspect-ratio:4/4.8}
+ footer{border-radius:34px 34px 0 0;padding:36px 0 30px}
+ .footinner{display:flex;align-items:flex-start;flex-direction:column;padding:22px!important;gap:12px}
+ .footbrand{font-size:34px}
+ .vault-popover{right:0;max-width:calc(100vw - 34px)}
+}
+@media(max-width:460px){
+ .wrap{width:calc(100% - 28px)}
+ .home-hero>div:first-child>div{display:grid!important;grid-template-columns:1fr 1fr;gap:9px!important}
+ .home-hero .btn{justify-content:center;min-width:0;padding:12px 9px;font-size:9px;letter-spacing:.06em}
+ .home-feature-grid{grid-template-columns:1fr}
+ .feature-highlight{grid-column:auto}
+ .grid-3,.grid-2,.grid-4,.style-lookbook,.explore-grid{grid-template-columns:minmax(0,1fr)!important}
+ .lookbook-item img{aspect-ratio:16/10}
+ .wardrobe-mixer{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .progress-copy{gap:8px}
+ .progress-copy>strong{font-size:17px}
+ .progress-foot{gap:8px;flex-wrap:wrap}
+ .wishlist-item{grid-template-columns:30px minmax(0,1fr) 25px!important}
+ .wishlist-item .price-tag{grid-column:2!important;grid-row:2!important}
+ .wishlist-item .task-del{grid-column:3!important;grid-row:1/3!important}
+ .modal-box{width:100%;padding:22px 16px}
+}
+@media(prefers-reduced-motion:reduce){.view-panel{animation:none}.lookbook-item img{transition:none}}
+
+
+
+/* LIFEEDIT FINAL QUALITY PASS — content rhythm, interaction states, and viewport safety.
+   Brand mark, SVG path, favicon, and all original image sources are intentionally untouched. */
+:root{
+  --content-width:1380px;
+  --ease-out:cubic-bezier(.2,.75,.25,1);
+}
+::selection{background:rgba(0,72,63,.16);color:var(--ink)}
+.wrap{max-width:var(--content-width)}
+main{isolation:isolate}
+.view-panel.active{display:block}
+.card,.feature-card,.progress-overview,.home-bottom-note,.lookbook-item,.recipe-card,.explore-card{
+  transition:box-shadow .25s var(--ease-out),border-color .25s var(--ease-out),transform .25s var(--ease-out),background-color .25s var(--ease-out);
+}
+.card[onclick],.feature-card{cursor:default}
+.card[onclick]{cursor:pointer}
+.card[onclick]:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+.btn{min-height:42px;justify-content:center;border-radius:999px;letter-spacing:.075em}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,54,47,.12)}
+.btn:active{transform:translateY(0)}
+input,select,textarea{border-radius:12px}
+input:focus,select:focus,textarea:focus{border-color:var(--green)!important;box-shadow:0 0 0 3px rgba(0,72,63,.09)}
+.progress-track span{min-width:0}
+.progress-track span[style*="width: 0"]{min-width:0}
+.editorial-strip span{line-height:1.6}
+.home-feature-grid{align-items:stretch}
+.feature-card{height:100%;}
+.feature-card .btn{margin-top:18px}
+.heroart{isolation:isolate}
+.heroimg{background-color:var(--cream-dark)}
+.recipe-card,.lookbook-item,.explore-card{border-radius:26px 26px 26px 8px}
+.recipe-card img,.lookbook-item img{background:var(--cream-dark)}
+.modal-overlay{z-index:500;}
+.vault-popover{border-radius:18px;right:0;max-width:calc(100vw - 28px)}
+.vault-popover.open{animation:menuEnter .18s var(--ease-out) both}
+@keyframes menuEnter{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.toast{border-radius:999px;padding:13px 20px}
+footer{margin-top:clamp(28px,5vw,64px)}
+footer .footinner{gap:clamp(18px,4vw,50px)}
+footer .footinner>div:last-child{max-width:390px;line-height:1.8}
+#metricWater,#metricTasks,#metricSaved,#metricWeather{overflow-wrap:anywhere}
+
+@media(min-width:981px){
+  .nav{gap:clamp(12px,2vw,28px)}
+  .app-tabs{flex-wrap:nowrap}
+  .tab-btn{padding-inline:clamp(10px,1.1vw,16px)}
+  .home-hero{align-items:center}
+  .heroart{min-height:clamp(390px,40vw,540px)}
+  .grid-3{align-items:stretch}
+}
+@media(max-width:980px){
+  .wrap{width:calc(100% - 44px)}
+  .nav{align-items:center}
+  .app-tabs{order:3;flex-basis:100%;max-width:100%;}
+  .home-hero{grid-template-columns:minmax(0,1fr) minmax(250px,.9fr)}
+  .home-hero .headline-lg{font-size:clamp(42px,6vw,68px)}
+  .grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid-3>.card:last-child{grid-column:1/-1}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:125px}
+  .wrap{width:calc(100% - 32px)}
+  .nav{display:flex;flex-wrap:wrap;}
+  .brand{min-width:0}
+  .nav-actions{margin-left:auto}
+  .app-tabs{order:3;display:flex;flex-basis:calc(100% + 32px);width:calc(100% + 32px);margin-inline:-16px;padding:7px 16px 8px;}
+  .tab-btn{flex:0 0 auto;min-height:38px}
+  .home-hero{grid-template-columns:minmax(0,1fr)!important}
+  .home-hero>div:first-child{min-width:0}
+  .heroart{min-height:clamp(230px,62vw,360px)}
+  .editorial-strip{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;}
+  .editorial-strip::-webkit-scrollbar{display:none}
+  .grid-3,.grid-2,.grid-4,.home-feature-grid,.style-lookbook,.explore-grid{grid-template-columns:minmax(0,1fr)!important}
+  .grid-3>.card:last-child{grid-column:auto}
+  .home-feature-grid{gap:13px}
+  .feature-card{min-height:0}
+  .progress-copy{align-items:flex-start}
+  .progress-copy>strong{font-size:clamp(16px,4vw,20px)}
+  .progress-foot{flex-wrap:wrap}
+  .wardrobe-mixer{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .weather-selector{max-width:100%;}
+  .card-header>div,.card-header>button{max-width:100%}
+  .card-header>button{align-self:flex-start}
+  .footinner{display:grid;grid-template-columns:1fr;align-items:start}
+  footer{border-radius:30px 30px 0 0}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 26px)}
+  .brandname{font-size:22px}
+  .nav-actions{gap:5px}
+  .vault-trigger{width:34px;height:34px}
+  .tab-btn{font-size:9px;padding:8px 10px}
+  .headline-lg{font-size:clamp(36px,11vw,48px)!important}
+  .home-hero .btn{width:100%;}
+  .home-hero>div:first-child>div{display:grid!important;grid-template-columns:1fr!important}
+  .wardrobe-mixer{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .wardrobe-slot{padding:13px 8px}
+  .progress-overview{padding:16px}
+  .progress-foot{font-size:10px}
+  .vault-popover{width:min(250px,calc(100vw - 26px));}
+  .toast{left:12px;right:12px;bottom:12px}
+}
+@media(hover:none){.card[onclick]:hover,.btn:hover{transform:none;box-shadow:var(--shadow-sm)}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+
+/* LIFEEDIT — FINAL POLISH SYSTEM
+   Keeps the approved flower mark, existing photography, and core palette unchanged. */
+:root{
+  --surface:var(--white);
+  --surface-soft:var(--sage-light);
+  --content-gutter:clamp(16px,4vw,36px);
+  --section-space:clamp(42px,6vw,78px);
+  --focus-ring:0 0 0 4px rgba(0,72,63,.12);
+}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{font-kerning:normal;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.wrap{padding-left:var(--content-gutter);padding-right:var(--content-gutter)}
+header{box-shadow:0 1px 0 rgba(0,54,47,.035)}
+.nav{min-height:78px}
+.brand{flex-shrink:0}
+.brandname{line-height:1}
+.app-tabs{gap:4px}
+.tab-btn{min-height:38px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.tab-btn:hover:not(.active){transform:translateY(-1px)}
+.tab-btn[aria-current="page"]{box-shadow:0 3px 9px rgba(0,54,47,.12)}
+.vault-trigger{width:42px;height:42px;transition:background .2s ease,border-color .2s ease,transform .2s ease}
+.vault-trigger:active{transform:scale(.96)}
+.view-panel{min-height:55vh}
+.today-ribbon{padding-bottom:clamp(16px,2vw,24px);margin-bottom:clamp(24px,3.5vw,38px)}
+.today-ribbon strong{letter-spacing:-.025em}
+.headline-lg{letter-spacing:-.045em;text-wrap:balance}
+.subhead{line-height:1.8;text-wrap:pretty}
+.home-hero{margin-bottom:clamp(38px,5vw,68px)}
+.heroart{border-radius:48% 48% 30px 30px / 26% 26% 30px 30px}
+.heroimg{background-color:var(--cream-dark);background-repeat:no-repeat}
+.stamp{max-width:min(270px,78%);line-height:1.65}
+.editorial-strip{border:1px solid var(--line-light);font-size:10px}
+.card,.feature-card,.progress-overview{background:var(--surface);border:1px solid var(--line-light);box-shadow:var(--shadow-sm)}
+.card{padding:clamp(20px,2.5vw,32px)}
+.card:hover,.feature-card:hover{box-shadow:var(--shadow-md)}
+.card-header{gap:18px}
+.card-header h2,.card-header h3{line-height:1.12}
+.feature-card{padding:clamp(22px,2.5vw,30px)}
+.feature-card h3{letter-spacing:-.025em}
+.feature-card p{line-height:1.8}
+.btn{min-height:44px;padding:12px 21px;font-size:11px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.btn.secondary{background:transparent}
+.btn:focus-visible,.tab-btn:focus-visible,.vault-trigger:focus-visible,
+input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{
+  outline:2px solid var(--gold);outline-offset:3px;box-shadow:none
+}
+input,select,textarea{min-height:42px;padding:11px 13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+textarea{min-height:100px;line-height:1.65}
+input:focus,select:focus,textarea:focus{border-color:var(--green);box-shadow:var(--focus-ring)}
+.progress-overview{padding:clamp(20px,3vw,30px)}
+.progress-track{background:var(--cream-dark)}
+.progress-track span{transition:width .45s cubic-bezier(.2,.75,.25,1)}
+.home-bottom-note{gap:clamp(16px,3vw,30px)}
+.lookbook-item,.recipe-card,.explore-card{background:var(--surface);border:1px solid var(--line-light)}
+.lookbook-item img,.recipe-card img{display:block;max-width:100%;object-fit:cover}
+.modal-overlay{z-index:600;align-items:center;justify-content:center}
+.modal-box{width:min(680px,calc(100vw - 32px));background:var(--surface);color:var(--ink)}
+.vault-popover{z-index:300}
+footer{margin-top:clamp(32px,5vw,64px);padding-top:clamp(44px,6vw,70px);padding-bottom:clamp(30px,4vw,45px)}
+.footinner{max-width:100%;padding:clamp(22px,3vw,38px)}
+footer p{letter-spacing:.12em;font-size:10px}
+.toast{left:auto;right:24px;bottom:24px;box-shadow:var(--shadow-lg)}
+img{height:auto}
+button{touch-action:manipulation}
+
+@media(min-width:1200px){
+  .wrap{width:min(100% - 48px,1380px)}
+  .home-feature-grid{gap:20px}
+}
+@media(max-width:980px){
+  .nav{row-gap:10px}
+  .app-tabs{scroll-snap-type:x proximity}
+  .tab-btn{scroll-snap-align:center}
+  .home-hero{gap:30px}
+}
+@media(max-width:760px){
+  html{scroll-padding-top:118px}
+  .wrap{width:100%;padding-left:16px;padding-right:16px}
+  header{backdrop-filter:blur(16px)}
+  .nav{min-height:0;padding-top:12px;padding-bottom:9px;gap:10px}
+  .brand .mark{flex:0 0 auto}
+  .app-tabs{width:calc(100% + 32px);max-width:none;margin:0 -16px;padding:7px 16px 9px;gap:5px}
+  .tab-btn{min-height:40px;padding:9px 13px;font-size:10px}
+  .view-panel{padding-top:28px;padding-bottom:52px}
+  .today-ribbon{align-items:flex-start}
+  .home-hero{margin-bottom:36px}
+  .heroart{min-height:clamp(225px,66vw,350px)}
+  .stamp{font-size:9px}
+  .editorial-strip{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .editorial-strip span{flex:0 0 auto}
+  .progress-overview{margin-bottom:28px}
+  .home-feature-grid{grid-template-columns:minmax(0,1fr)!important}
+  .feature-highlight{grid-column:auto}
+  .feature-card{min-height:0}
+  .home-bottom-note{display:block}
+  .home-bottom-note p{margin-bottom:0}
+  .card{padding:19px!important}
+  .card-header{align-items:flex-start;flex-wrap:wrap}
+  .footinner{display:grid;grid-template-columns:minmax(0,1fr);align-items:start}
+  .toast{left:14px;right:14px;bottom:14px;text-align:center}
+}
+@media(max-width:420px){
+  .wrap{padding-left:13px;padding-right:13px}
+  .brand{gap:8px}
+  .brand .mark{width:40px;height:40px}
+  .brand .mark svg{width:33px;height:33px}
+  .brandname{font-size:23px}
+  .nav-actions{gap:5px}
+  .vault-trigger{width:36px;height:36px}
+  .app-tabs{width:calc(100% + 26px);margin-inline:-13px;padding-inline:13px}
+  .tab-btn{padding-inline:11px;font-size:9px}
+  .headline-lg{overflow-wrap:normal}
+  .progress-copy{gap:8px}
+  .progress-foot{line-height:1.5}
+  .modal-box{width:calc(100vw - 20px);padding:22px 16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+/* LIFEEDIT APP DOWNLOAD + PERSONAL STYLE SETUP */
+.download-hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,6vw,90px);align-items:center;padding:clamp(44px,7vw,96px) 0 64px;border-bottom:1px solid var(--line)}
+.download-copy{max-width:650px}.download-copy .headline-lg{font-size:clamp(48px,6.4vw,82px);line-height:1.02;margin:16px 0 20px}.download-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.download-note{font-size:11px;color:var(--muted);max-width:440px;margin-top:14px}
+.download-art{min-height:390px;border-radius:46% 54% 52% 48% / 48% 43% 57% 52%;background:var(--green);display:grid;place-items:center;position:relative;overflow:hidden}.download-art:before,.download-art:after{content:"";position:absolute;border:1px solid rgba(240,211,174,.22);border-radius:50%;width:78%;aspect-ratio:1}.download-art:after{width:58%}.download-mark{width:36%;aspect-ratio:1;display:grid;place-items:center}.download-mark svg{width:100%;height:100%}.download-art>span{position:absolute;bottom:30px;color:#f0d3ae;font-size:9px;letter-spacing:.22em}
+.download-details{padding:64px 0 86px}.download-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:32px 0}.download-detail-card{padding:26px;background:var(--white);border:1px solid var(--line);border-radius:22px;min-height:175px}.detail-number{font-size:11px;letter-spacing:.15em;color:var(--terracotta)}.download-detail-card h3{font:25px var(--serif);margin:18px 0 8px}.download-detail-card p,.profile-summary p{font-size:13px;color:var(--muted);margin:0}.profile-summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 28px;border:1px solid var(--line);border-radius:24px;background:var(--sage-light)}.profile-summary h3{font:26px var(--serif);margin:5px 0}.profile-summary .btn{flex-shrink:0}
+.onboarding-backdrop{position:fixed;inset:0;z-index:10000;background:var(--cream);display:grid;place-items:center;padding:18px;overflow:auto}.onboarding-panel{width:min(760px,100%);max-height:min(92vh,900px);overflow:auto;background:var(--cream);color:var(--ink);border-radius:28px;padding:clamp(22px,4vw,42px);box-shadow:0 30px 100px rgba(0,0,0,.3)}.onboarding-top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.onboarding-brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.04em}.onboarding-brand .mini-mark{width:30px;height:30px;border-radius:9px;background:#00443c;display:grid;place-items:center}.mini-mark svg{width:21px;height:21px}.onboarding-progress{height:4px;border-radius:9px;background:var(--line);overflow:hidden;margin:0 0 26px}.onboarding-progress span{display:block;height:100%;background:var(--green);width:25%;transition:width .25s}.onboarding-panel h2{font:600 clamp(34px,5vw,48px)/1.08 var(--display);margin:7px 0 10px}.onboarding-intro{font-size:13px;color:var(--muted);max-width:570px;margin:0 0 25px}.onboarding-field{margin:22px 0}.onboarding-field>label,.onboarding-label{display:block;font-size:12px;font-weight:700;margin-bottom:10px}.choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.choice-card{position:relative}.choice-card input{position:absolute;opacity:0;pointer-events:none}.choice-card span{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid var(--line);border-radius:14px;background:var(--white);font-size:12px;min-height:48px;cursor:pointer;transition:.18s}.choice-card input:checked+span{border-color:var(--green);background:var(--sage-light);box-shadow:inset 0 0 0 1px var(--green);color:var(--green)}.choice-card input:focus-visible+span{outline:3px solid var(--gold);outline-offset:2px}.onboarding-selects{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.onboarding-selects label{font-size:11px;color:var(--muted)}.onboarding-selects select{display:block;width:100%;margin-top:6px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)}.onboarding-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid var(--line);padding-top:20px;margin-top:26px}.onboarding-step-label{font-size:11px;color:var(--muted)}.onboarding-footer-actions{display:flex;gap:9px}.onboarding-skip{border:0;background:transparent;color:var(--muted);font-size:12px;padding:10px}.onboarding-close{border:0;background:transparent;color:var(--muted);font-size:24px;cursor:pointer}.onboarding-hint{font-size:11px;color:var(--muted);margin-top:9px}
+@media(max-width:760px){.download-hero{grid-template-columns:1fr;padding-top:34px;gap:30px}.download-art{min-height:260px;max-width:100%;width:100%}.download-details{padding:42px 0 58px}.download-detail-grid{grid-template-columns:1fr}.download-detail-card{min-height:0}.profile-summary{align-items:flex-start;flex-direction:column;padding:20px}.onboarding-backdrop{padding:8px}.onboarding-panel{border-radius:20px;max-height:96vh}.onboarding-selects{grid-template-columns:1fr}.choice-grid{grid-template-columns:1fr 1fr}.onboarding-footer{align-items:flex-start;flex-direction:column}.onboarding-footer-actions{width:100%}.onboarding-footer-actions .btn{flex:1}}
+@media(max-width:420px){.choice-grid{grid-template-columns:1fr}.download-actions .btn{width:100%}}
+
+
+/* FIRST-RUN WELCOME + ACCOUNT CHOICE */
+.welcome-panel{width:min(520px,100%);padding:clamp(28px,5vw,48px);background:var(--white);border:1px solid var(--line);border-radius:26px;box-shadow:var(--shadow-lg)}
+.welcome-kicker{font:700 10px var(--display);letter-spacing:.19em;text-transform:uppercase;color:var(--muted)}
+.welcome-title{font:600 clamp(38px,7vw,58px)/.98 var(--display);letter-spacing:-.065em;margin:18px 0 14px;color:var(--ink)}
+.welcome-copy{max-width:390px;color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 28px}
+.welcome-actions{display:grid;gap:10px}.welcome-choice{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;text-align:left;padding:17px 18px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--ink);transition:border-color .2s,background .2s,transform .2s}.welcome-choice:hover{border-color:var(--green);background:var(--sage-light);transform:translateY(-1px)}
+.welcome-choice strong{display:block;font:600 15px var(--display)}.welcome-choice small{display:block;margin-top:3px;color:var(--muted);font-size:11px}.welcome-choice .arrow{font-size:20px;color:var(--green)}
+.welcome-form{display:grid;gap:12px;margin-top:18px}.welcome-form input{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--cream);color:var(--ink)}.welcome-note{font-size:11px;color:var(--muted);line-height:1.5;margin:2px 0 0}
+@media(max-width:520px){.welcome-panel{border-radius:20px;padding:28px 22px}.welcome-title{font-size:42px}}
+</style>
+</head>
+<body>
+
+<div class="topline"></div>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="javascript:void(0)" onclick="App.switchView('home')">
+      <span class="mark">
+        <svg viewBox="0 0 600 600" role="img" aria-label="Lifeedit organic flower mark"><path fill="#F0D3AE" d="M284 276 C246 264 179 157 112 145 C51 134 29 205 45 270 C60 333 119 352 177 329 C222 311 254 285 282 298 C303 308 276 326 243 340 C194 361 168 389 181 435 C195 486 247 480 278 440 C305 405 303 350 323 350 C343 350 337 399 328 435 C315 489 350 528 391 508 C438 485 432 428 408 385 C390 353 369 327 385 316 C401 306 432 328 464 335 C520 349 562 319 559 278 C555 228 510 205 464 219 C422 231 394 264 369 257 C346 251 363 213 383 181 C411 137 402 88 366 78 C319 64 289 101 290 147 C291 190 314 259 284 276 Z"/></svg>
+      </span>
+      <span class="brandname">lifeedit</span>
+    </a>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="app-tabs" aria-label="Main navigation">
+      <button class="tab-btn active" onclick="App.switchView('home', this)">Home</button>
+      <button class="tab-btn" onclick="App.switchView('style', this)">Style</button>
+      <button class="tab-btn" onclick="App.switchView('food', this)">Food</button>
+      <button class="tab-btn" onclick="App.switchView('wellness', this)">Wellness</button>
+      <button class="tab-btn" onclick="App.switchView('planner', this)">Planner</button>
+      <button class="tab-btn" onclick="App.switchView('explore', this)">Explore</button>
+      <button class="tab-btn" onclick="App.switchView('wishlist', this)">Wishlist</button>
+      <button class="tab-btn" onclick="App.switchView('mydaymade', this)">Vault</button>
+      <button class="tab-btn" onclick="App.switchView('download', this)">Get the app</button>
+    </nav>
+
+    <!-- Header Actions (Dark Mode Toggle + Vault Dropdown) -->
+    <div class="nav-actions">
+      <button class="vault-trigger" aria-label="Toggle Theme" onclick="App.toggleTheme()" title="Toggle Dark/Light Mode">
+        <span id="themeIcon">☾</span>
+      </button>
+
+      <button class="vault-trigger" id="settingsTrigger" aria-label="Settings" aria-expanded="false" aria-controls="vaultPopover" onclick="App.toggleVaultMenu()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </button>
+
+      <div class="vault-popover" id="vaultPopover">
+        <span class="popover-eyebrow">Workspace & Preferences</span>
+        <button class="popover-action" onclick="App.openPreferences();App.toggleVaultMenu()">Style preferences <span>edit</span></button>
+        <button class="popover-action" onclick="App.exportData();App.toggleVaultMenu()">Export Backup <span>.json</span></button>
+        <button class="popover-action" onclick="document.getElementById('importFile').click();App.toggleVaultMenu()">Restore Session <span>upload</span></button>
+        <button class="popover-action" style="color:#b43d3d" onclick="App.clearAllData();App.toggleVaultMenu()">Reset Vault <span>clear</span></button>
+      </div>
+
+      <input type="file" id="importFile" style="display:none" onchange="App.importData(event)">
+    </div>
+  </div>
+</header>
+
+<main id="main-content">
+  <div class="wrap">
+
+    <!-- 01. VIEW: HOME -->
+    <div id="view-home" class="view-panel active" aria-hidden="false">
+      <div class="today-ribbon"><div><span class="eyebrow">YOUR PERSONAL DASHBOARD</span><strong id="todayGreeting">A fresh start, at your pace.</strong></div><span id="todayDate" class="today-date"></span></div>
+      <section class="home-hero">
+        <div>
+          <span class="eyebrow">A better rhythm for everyday life</span>
+          <h1 class="headline-lg">Make today<br>feel like <em>yours.</em></h1>
+          <p class="subhead">One place to shape your everyday: build a personal style, plan meals, stay on top of your goals, and make room for the things that matter.</p>
+          <div style="display:flex;gap:12px">
+            <button class="btn" onclick="App.switchView('style')">Open Style Studio ↗</button>
+            <button class="btn secondary" onclick="App.switchView('planner')">Today's Blueprint</button>
+          </div>
+        </div>
+        <div class="heroart">
+          <div class="heroimg"></div>
+          <div class="frame"></div>
+          <div class="stamp">Vol. 06 — Modern Rhythm<br>Editorial Lifestyle Digest</div>
+        </div>
+      </section>
+
+      <div class="editorial-strip">
+        <span>01. Personal Style</span>
+        <span>02. Food & Cooking</span>
+        <span>03. Health & Wellbeing</span>
+        <span>04. Plans & Projects</span>
+      </div>
+
+      <!-- Real-Time Metrics Summary -->
+      <div class="card" style="margin-bottom:40px;background:var(--forest);color:var(--cream);border-color:var(--forest)">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center">
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--sage)">Focus Completed</div>
+            <div style="font:32px var(--serif);margin-top:4px" id="metricTasks">0/0</div>
+          </div>
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--sage)">Hydration Completed</div>
+            <div style="font:32px var(--serif);margin-top:4px" id="metricWater">0/4 Glasses</div>
+          </div>
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--sage)">Vaulted Ideas</div>
+            <div style="font:32px var(--serif);margin-top:4px" id="metricSaved">0 Items</div>
+          </div>
+          <div>
+            <div style="font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--sage)">Current Weather Vibe</div>
+            <div style="font:32px var(--serif);margin-top:4px" id="metricWeather">64° Crisp Sun</div>
+          </div>
+        </div>
+      </div>
+
+      <section class="progress-overview" aria-label="Daily progress">
+        <div class="progress-copy"><div><span class="eyebrow">A little progress adds up</span><h3>Your daily momentum</h3></div><strong id="dailyProgressLabel">0% complete</strong></div>
+        <div class="progress-track"><span id="dailyProgressBar"></span></div>
+        <div class="progress-foot"><span>Tasks and hydration, together</span><span id="dailyProgressDetail">0 of 0 check-ins complete</span></div>
+      </section>
+
+      <!-- Quick Studio Gateways -->
+      <div class="grid-3">
+        <div class="card" onclick="App.switchView('style')" style="cursor:pointer">
+          <span class="badge">01. Personal Style</span>
+          <h3>Style Studio</h3>
+          <p class="subhead" style="font-size:13px">Explore everyday outfits, practical essentials, color combinations, and looks that feel like you.</p>
+          <span class="btn sm secondary">Curate Look →</span>
+        </div>
+        <div class="card" onclick="App.switchView('food')" style="cursor:pointer">
+          <span class="badge">02. Pantry</span>
+          <h3>Food Studio</h3>
+          <p class="subhead" style="font-size:13px">Match fridge ingredients, view full macros, and auto-export groceries.</p>
+          <span class="btn sm secondary">Plan Meals →</span>
+        </div>
+        <div class="card" onclick="App.switchView('wellness')" style="cursor:pointer">
+          <span class="badge">03. Grounding</span>
+          <h3>Wellness Hub</h3>
+          <p class="subhead" style="font-size:13px">Track habits, hydration, and engage in guided 4-7-8 box breathing.</p>
+          <span class="btn sm secondary">Check-In →</span>
+        </div>
+      </div>
+
+      <section class="home-extra">
+        <div class="section-heading">
+          <span class="eyebrow">Your day, at a glance</span>
+          <h2 class="headline-lg">A little more <em>in sync.</em></h2>
+          <p class="subhead">Small, useful tools to help you make progress without making your day feel complicated.</p>
+        </div>
+        <div class="home-feature-grid">
+          <article class="feature-card feature-highlight">
+            <span class="feature-icon">✦</span>
+            <span class="badge">Daily intention</span>
+            <h3>What matters today?</h3>
+            <p>Choose one priority. Let the rest of your day build around it.</p>
+            <input class="home-input" id="dailyIntention" type="text" placeholder="Today, I want to…" maxlength="120">
+            <button class="btn sm" onclick="App.saveDailyIntention()">Save intention</button>
+            <small id="intentionStatus" aria-live="polite"></small>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">◷</span>
+            <span class="badge">Make space</span>
+            <h3>Plan a reset</h3>
+            <p>Take five minutes to clear your space, refill your water, and decide your next step.</p>
+            <button class="btn sm secondary" onclick="App.switchView('wellness')">Open wellness →</button>
+          </article>
+          <article class="feature-card">
+            <span class="feature-icon">↗</span>
+            <span class="badge">Keep it moving</span>
+            <h3>One next step</h3>
+            <p>Turn a big intention into a small action you can actually finish.</p>
+            <button class="btn sm secondary" onclick="App.switchView('planner')">Go to planner →</button>
+          </article>
+        </div>
+        <div class="home-bottom-note">
+          <div><span class="eyebrow">A gentle reminder</span><h3>You don't have to do it all today.</h3></div>
+          <p>Build routines that support your life—not a checklist that runs it.</p>
+        </div>
+      </section>
+    </div>
+
+    <!-- 02. VIEW: STYLE STUDIO -->
+    <div id="view-style" class="view-panel">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Aesthetic & Form</span>
+          <h2 class="headline-lg" style="font-size:48px">Personal Style Builder</h2>
+          <p class="subhead">Build outfits around your taste, routine, and the weather. Mix casual, classic, streetwear, smart, and everything in between.</p>
+        </div>
+        <button class="btn sm" onclick="App.shuffleStyle()">Shuffle Look ⟳</button>
+      </div>
+
+      <!-- Weather Vibe Selector -->
+      <div class="weather-selector">
+        <button class="weather-pill active" onclick="App.setWeatherVibe('Crisp Morning 52°F', this)">Crisp Morning 52°F</button>
+        <button class="weather-pill" onclick="App.setWeatherVibe('Mild Afternoon 68°F', this)">Mild Afternoon 68°F</button>
+        <button class="weather-pill" onclick="App.setWeatherVibe('Golden Hour 75°F', this)">Golden Hour 75°F</button>
+      </div>
+
+      <div class="card" style="margin-bottom:34px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <span class="badge" id="capsuleMood">Clean Minimal</span>
+            <h3 id="capsuleName" style="margin:6px 0 2px">The Monochrome Tailored Edit</h3>
+            <span style="font-size:12px;color:var(--muted)" id="capsuleOccasion">Ideal for quiet mornings, meetings, and bistro evenings.</span>
+          </div>
+          <button class="btn sm" onclick="App.saveCurrentStyleToInspo()">Save to Inspo Vault ＋</button>
+        </div>
+
+        <div class="wardrobe-mixer">
+          <div class="wardrobe-slot" onclick="App.cycleWardrobeSlot('top')">
+            <span class="slot-tag">Top Layer ↻</span>
+            <div class="slot-val" id="slot-top">Oversized Poplin</div>
+            <div class="slot-detail" id="detail-top">Crisp White • 100% Cotton</div>
+          </div>
+          <div class="wardrobe-slot" onclick="App.cycleWardrobeSlot('bottom')">
+            <span class="slot-tag">Bottom ↻</span>
+            <div class="slot-val" id="slot-bottom">Linen Pleated Trousers</div>
+            <div class="slot-detail" id="detail-bottom">High-Waisted Espresso</div>
+          </div>
+          <div class="wardrobe-slot" onclick="App.cycleWardrobeSlot('shoes')">
+            <span class="slot-tag">Footwear ↻</span>
+            <div class="slot-val" id="slot-shoes">Woven Mules</div>
+            <div class="slot-detail" id="detail-shoes">Brushed Natural Leather</div>
+          </div>
+          <div class="wardrobe-slot" onclick="App.cycleWardrobeSlot('accessory')">
+            <span class="slot-tag">Accents ↻</span>
+            <div class="slot-val" id="slot-accessory">Canvas Weekender</div>
+            <div class="slot-detail" id="detail-accessory">Brass Hardware</div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--line-light);padding-top:16px;display:flex;align-items:center;gap:14px">
+          <span style="font-size:11px;font-weight:700;color:var(--green);text-transform:uppercase">Harmonized Color Palette:</span>
+          <div class="palette-row" id="capsulePalette"></div>
+        </div>
+      </div>
+
+      <!-- Curated Lookbook Gallery -->
+      <div>
+        <span class="eyebrow">Editorial Lookbook</span>
+        <h3 style="font:32px var(--serif);color:var(--green);margin:4px 0 16px">Seasonal Inspirations</h3>
+        <p class="subhead style-inclusive-note">No one-size-fits-all style rules here. Find ideas across menswear, womenswear, unisex basics, streetwear, workwear, and personal expression.</p>
+        <div class="style-lookbook">
+          <div class="lookbook-item" onclick="App.showLookModal(0)">
+            <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=700&q=80" alt="Clean everyday basics and layered essentials">
+            <h4>01. Everyday Essentials</h4>
+            <p>Reliable tees, denim, sneakers, and layers that work hard.</p>
+          </div>
+          <div class="lookbook-item" onclick="App.showLookModal(1)">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80" alt="Modern casual menswear outfit inspiration">
+            <h4>02. Modern Streetwear</h4>
+            <p>Relaxed proportions, useful layers, and a confident finish.</p>
+          </div>
+          <div class="lookbook-item" onclick="App.showLookModal(2)">
+            <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?auto=format&fit=crop&w=700&q=80" alt="A versatile clothing collection">
+            <h4>03. Smart & Tailored</h4>
+            <p>Clean lines and versatile pieces for work or going out.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 03. VIEW: FOOD STUDIO -->
+    <div id="view-food" class="view-panel">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Nourish & Savor</span>
+          <h2 class="headline-lg" style="font-size:48px">Food Studio</h2>
+          <p class="subhead">Type whatever ingredients are in your pantry to pull up paired, wholesome meals.</p>
+        </div>
+        <div class="pantry-tags">
+          <button class="filter-chip active" onclick="App.filterFood('all', this)">All</button>
+          <button class="filter-chip" onclick="App.filterFood('under20', this)">Under 20m</button>
+          <button class="filter-chip" onclick="App.filterFood('highprotein', this)">High Protein</button>
+          <button class="filter-chip" onclick="App.filterFood('vegetarian', this)">Plant-Forward</button>
+        </div>
+      </div>
+
+      <div style="margin-bottom:20px">
+        <input id="pantryInput" style="width:100%;border:1px solid var(--line);padding:14px 18px;background:var(--white);font-size:13px;border-radius:var(--radius);color:var(--ink)" placeholder="Search recipes by ingredients you have (e.g. sourdough, salmon, leek, edamame)..." oninput="App.searchPantry(this.value)">
+      </div>
+
+      <div class="grid-3" id="recipesGrid"></div>
+    </div>
+
+    <!-- 04. VIEW: WELLNESS HUB -->
+    <div id="view-wellness" class="view-panel">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Somatic Regulation</span>
+          <h2 class="headline-lg" style="font-size:48px">Wellness & Daily Rituals</h2>
+          <p class="subhead">Tools for grounding your nervous system, tracking hydration, and observing your daily rhythm.</p>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <!-- Breathwork Session -->
+        <div class="card">
+          <span class="badge">Pranayama</span>
+          <h3>Box Breath (4-7-8)</h3>
+          <p class="subhead" style="font-size:12px">Calm sympathetic fight-or-flight states with deep measured holds.</p>
+          <div class="breathe-box">
+            <div class="breathe-circle" id="breatheBall">Inhale</div>
+            <button class="btn sm" id="breathBtn" onclick="App.toggleBreathwork()">Begin Reset</button>
+          </div>
+        </div>
+
+        <!-- Weekly Habit Matrix -->
+        <div class="card" style="grid-column: span 2">
+          <span class="badge">Weekly Matrix</span>
+          <h3>Daily Non-Negotiables</h3>
+          <div class="habit-table-wrap"><table class="habit-matrix">
+            <thead>
+              <tr>
+                <th>Ritual</th>
+                <th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+              </tr>
+            </thead>
+            <tbody id="habitTableBody"></tbody>
+          </table></div>
+          <form style="display:flex;gap:8px;margin-top:16px" onsubmit="App.addHabit(event)">
+            <input id="newHabitInput" placeholder="Add custom ritual (e.g. 15 min mobility)..." style="flex:1;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:8px 12px;font-size:12px">
+            <button type="submit" class="btn sm">Add Habit</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Hydration & Mindset Strip -->
+      <div class="grid-2" style="margin-top:28px">
+        <div class="card">
+          <span class="badge">Hydration</span>
+          <h3>Daily Water Tracker</h3>
+          <p class="subhead" style="font-size:12px">Target: 4 full carafes / glasses today.</p>
+          <div class="water-grid">
+            <div class="glass" onclick="App.toggleWater(0)"></div>
+            <div class="glass" onclick="App.toggleWater(1)"></div>
+            <div class="glass" onclick="App.toggleWater(2)"></div>
+            <div class="glass" onclick="App.toggleWater(3)"></div>
+            <span style="font-size:13px;font-weight:700;color:var(--green);margin-left:10px" id="waterLabel">0 of 4 done</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <span class="badge">Daily Prompt</span>
+            <button class="btn sm secondary" onclick="App.shuffleJournalPrompt()">Shuffle Prompt ⟳</button>
+          </div>
+          <h3 id="journalPromptHeading" style="margin-top:8px">Evening Gratitude</h3>
+          <p class="subhead" style="font-size:12px" id="journalPromptSub">What brought genuine warmth to your hours today?</p>
+          <textarea id="journalNote" style="width:100%;height:65px;border:1px solid var(--line);background:transparent;padding:10px;font-size:13px;resize:none;color:var(--ink)" placeholder="A quiet morning coffee, sunlight through windows..." oninput="App.saveJournal(this.value)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- 05. VIEW: PLANNER -->
+    <div id="view-planner" class="view-panel">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Clarity & Cadence</span>
+          <h2 class="headline-lg" style="font-size:48px">Planner & Calendar</h2>
+          <p class="subhead">A calm structure to organize deep focus, small chores, and grocery provisions.</p>
+        </div>
+      </div>
+
+      <!-- 7-Day Week Overview -->
+      <div class="calendar-strip" id="calendarStrip"></div>
+
+      <div class="eisenhower-grid">
+        <div class="quadrant">
+          <div class="quad-title" style="color:#b85d43">
+            <span>01. Deep Focus (Urgent)</span>
+            <span id="countQ1">0</span>
+          </div>
+          <div id="listQ1"></div>
+          <form onsubmit="App.addTask(event, 'Q1')" style="display:flex;gap:6px;margin-top:14px">
+            <input id="inputQ1" placeholder="Add critical task..." style="flex:1;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:7px 10px;font-size:12px">
+            <button type="submit" class="btn sm">＋</button>
+          </form>
+        </div>
+
+        <div class="quadrant">
+          <div class="quad-title" style="color:var(--green)">
+            <span>02. Long-term Intentions</span>
+            <span id="countQ2">0</span>
+          </div>
+          <div id="listQ2"></div>
+          <form onsubmit="App.addTask(event, 'Q2')" style="display:flex;gap:6px;margin-top:14px">
+            <input id="inputQ2" placeholder="Add high-impact intention..." style="flex:1;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:7px 10px;font-size:12px">
+            <button type="submit" class="btn sm">＋</button>
+          </form>
+        </div>
+
+        <div class="quadrant">
+          <div class="quad-title" style="color:var(--gold)">
+            <span>03. Daily Errands & Quick Hits</span>
+            <span id="countQ3">0</span>
+          </div>
+          <div id="listQ3"></div>
+          <form onsubmit="App.addTask(event, 'Q3')" style="display:flex;gap:6px;margin-top:14px">
+            <input id="inputQ3" placeholder="Quick errand..." style="flex:1;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:7px 10px;font-size:12px">
+            <button type="submit" class="btn sm">＋</button>
+          </form>
+        </div>
+
+        <div class="quadrant">
+          <div class="quad-title" style="color:var(--muted)">
+            <span>04. Market Provisions (Auto-Synced)</span>
+            <span id="countQ4">0</span>
+          </div>
+          <div id="listQ4"></div>
+          <form onsubmit="App.addTask(event, 'Q4')" style="display:flex;gap:6px;margin-top:14px">
+            <input id="inputQ4" placeholder="Market item..." style="flex:1;border:1px solid var(--line);background:var(--white);color:var(--ink);padding:7px 10px;font-size:12px">
+            <button type="submit" class="btn sm">＋</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Weekly Reset Ritual Module -->
+      <div class="card" style="margin-top:30px">
+        <span class="badge">Weekly Reset</span>
+        <h3>The Sunday Reset Ritual</h3>
+        <p class="subhead" style="font-size:13px">Clear physical and mental clutter before stepping into the upcoming week.</p>
+        <div class="reset-list" id="resetList"></div>
+      </div>
+    </div>
+
+    <!-- 06. VIEW: EXPLORE & HOBBIES -->
+    <div id="view-explore" class="view-panel">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Curiosity & Play</span>
+          <h2 class="headline-lg" style="font-size:48px">Explore & Analog Hobbies</h2>
+          <p class="subhead">Inspirations for your weekends, offline crafts, and creative pursuits.</p>
+        </div>
+      </div>
+
+      <div class="explore-grid" id="exploreGrid"></div>
+    </div>
+
+    <!-- 07. VIEW: WISHLIST -->
+    <div id="view-wishlist" class="view-panel">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Intentional Acquisitions</span>
+          <h2 class="headline-lg" style="font-size:48px">Wishlist & Inspo Registry</h2>
+          <p class="subhead">Let desires sit for 14 days before purchasing to cultivate mindful ownership.</p>
+        </div>
+        <div class="badge" style="font-size:11px;padding:6px 12px" id="totalWishBudget">0 USD Total</div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px">
+        <form onsubmit="App.addWishItem(event)" style="display:grid;grid-template-columns:1fr 140px 160px auto;gap:12px">
+          <input id="wishTitle" placeholder="Item name (e.g. Ceramic Dripper)..." required style="border:1px solid var(--line);background:var(--white);color:var(--ink);padding:10px;font-size:12px">
+          <input id="wishPrice" type="number" placeholder="Est. Price (USD)" required style="border:1px solid var(--line);background:var(--white);color:var(--ink);padding:10px;font-size:12px">
+          <select id="wishCat" style="border:1px solid var(--line);background:var(--white);color:var(--ink);padding:10px;font-size:12px">
+            <option value="Home & Studio">Home & Studio</option>
+            <option value="Wardrobe">Wardrobe</option>
+            <option value="Kitchenware">Kitchenware</option>
+            <option value="Wellness">Wellness</option>
+          </select>
+          <button type="submit" class="btn sm">Add to List</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div id="wishlistContainer"></div>
+      </div>
+    </div>
+
+    <!-- 08. VIEW: MY DAYMADE ARCHIVE (VAULT) -->
+    <div id="view-mydaymade" class="view-panel">
+      <div class="card-header">
+        <div>
+          <span class="eyebrow">Personal Archive</span>
+          <h2 class="headline-lg" style="font-size:48px">Saved Inspo & Archives</h2>
+          <p class="subhead">Your collection of preserved outfits, recipes, and seasonal moodboards.</p>
+        </div>
+      </div>
+      <div class="grid-4" id="inspoArchiveShelf"></div>
+    </div>
+
+    <!-- 09. VIEW: GET THE APP -->
+    <div id="view-download" class="view-panel">
+      <section class="download-hero">
+        <div class="download-copy">
+          <span class="eyebrow">LIFEEDIT, WHEREVER YOU GO</span>
+          <h1 class="headline-lg">Your everyday,<br><em>in your pocket.</em></h1>
+          <p class="subhead">Install Lifeedit like an app on your phone or computer. Your personal preferences and saved plans stay on your device.</p>
+          <div class="download-actions">
+            <button class="btn" onclick="App.installApp()" id="installAppBtn">Install Lifeedit ↗</button>
+            <button class="btn secondary" onclick="App.downloadAppFile()">Download app file</button>
+          </div>
+          <p class="download-note" id="installNote">For the installable app, upload the included app package to a secure HTTPS website first.</p>
+        </div>
+        <div class="download-art"><div class="download-mark"><svg viewBox="0 0 600 600" aria-hidden="true"><path fill="#F0D3AE" d="M284 276 C246 264 179 157 112 145 C51 134 29 205 45 270 C60 333 119 352 177 329 C222 311 254 285 282 298 C303 308 276 326 243 340 C194 361 168 389 181 435 C195 486 247 480 278 440 C305 405 303 350 323 350 C343 350 337 399 328 435 C315 489 350 528 391 508 C438 485 432 428 408 385 C390 353 369 327 385 316 C401 306 432 328 464 335 C520 349 562 319 559 278 C555 228 510 205 464 219 C422 231 394 264 369 257 C346 251 363 213 383 181 C411 137 402 88 366 78 C319 64 289 101 290 147 C291 190 314 259 284 276 Z"/></svg></div><span>PERSONAL. PRACTICAL. YOURS.</span></div>
+      </section>
+      <section class="download-details">
+        <div class="section-heading"><span class="eyebrow">MAKE IT YOURS</span><h2 class="headline-lg">Set up once.<br><em>Make it yours.</em></h2><p class="subhead">Your style preferences help Lifeedit make more relevant outfit suggestions. You can change them whenever you like.</p></div>
+        <div class="download-detail-grid">
+          <article class="download-detail-card"><span class="detail-number">01</span><h3>Personal style</h3><p>Choose menswear, womenswear, unisex, or a mix. Lifeedit follows your preference, not assumptions.</p></article>
+          <article class="download-detail-card"><span class="detail-number">02</span><h3>Your wardrobe</h3><p>Tell us what you actually own, your usual sizes, and the fit you feel best in.</p></article>
+          <article class="download-detail-card"><span class="detail-number">03</span><h3>On your device</h3><p>Install the app for a more app-like experience. Your saved information remains in your browser storage.</p></article>
+        </div>
+        <div class="profile-summary" id="profileSummary"><div><span class="eyebrow">YOUR STYLE PROFILE</span><h3>Not set up yet</h3><p>Take a minute to personalize your style recommendations.</p></div><button class="btn sm" onclick="App.openPreferences()">Set preferences</button></div>
+      </section>
+    </div>
+
+  </div>
+</main>
+
+<!-- Interactive Detail Modal -->
+<div class="modal-overlay" id="appModal" onclick="if(event.target===this) App.closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="App.closeModal()">×</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footinner">
+      <div>
+        <div class="footbrand">lifeedit</div>
+        <p>YOUR LIFE. YOUR ROUTINE. YOUR EDIT.</p>
+      </div>
+      <div style="font-size:11px;color:var(--sage)">
+Your workspace stays in this browser. Export a backup anytime from Settings.
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+/**
+ * LIFEEDIT MODERN LIFESTYLE APPLICATION ENGINE
+ * Modular JavaScript architecture with native Web Audio synthesis and refined dark mode.
+ */
+const App = (() => {
+  const STORAGE_KEY = 'lifeedit_state_v12';
+
+  const STATE = {
+    tasks: {
+      Q1: [{ text: 'Finalize creative portfolio review', done: false }],
+      Q2: [{ text: '30-minute afternoon walk without phone', done: true }],
+      Q3: [{ text: 'Respond to morning emails', done: false }],
+      Q4: [{ text: 'Organic sourdough loaf', done: false }]
+    },
+    habits: [
+      { name: '10 min Morning Sunlight', checks: [true, true, true, false, false, false, false] },
+      { name: 'Daily Hydration Goal', checks: [true, true, false, false, false, false, false] },
+      { name: 'Screen Off by 10 PM', checks: [false, true, true, false, false, false, false] }
+    ],
+    wishlist: [
+      { id: 1, title: 'Cast-Iron Dutch Oven (Matte Cream)', price: 160, cat: 'Kitchenware' },
+      { id: 2, title: 'Heavyweight Linen Sheet Set', price: 210, cat: 'Home & Studio' }
+    ],
+    savedInspo: [
+      { title: 'The Monochrome Tailored Edit', cat: 'Style', detail: 'Oversized Poplin & Linen Trousers' }
+    ],
+    waterGlasses: [true, true, false, false],
+    journal: '',
+    selectedDayIndex: 1,
+    darkMode: false,
+    profile: null
+  };
+
+  const PROMPTS = [
+    { title: 'Evening Gratitude', sub: 'What brought genuine warmth to your hours today?' },
+    { title: 'Creative Intention', sub: 'What small thing can you create purely for yourself tomorrow?' },
+    { title: 'Somatic Release', sub: 'Where in your body are you holding tension, and how can you soften it?' },
+    { title: 'Unplugged Space', sub: 'What was your favorite moment away from a digital screen today?' }
+  ];
+
+  const STYLE_DATABASE = [
+    {
+      mood: 'Minimalist Tailored',
+      name: 'The Monochrome Ease',
+      occasion: 'Morning coffee walks, creative sessions, and gallery evenings.',
+      palette: ['#F5F0E6', '#8C9A86', '#183D32', '#22241E'],
+      items: {
+        top: { title: 'Relaxed Oxford Shirt', detail: 'Crisp White • 100% Cotton' },
+        bottom: { title: 'Straight-Leg Trousers', detail: 'Tailored Espresso Twill' },
+        shoes: { title: 'Minimal Leather Sneakers', detail: 'Natural Grain • Everyday Comfort' },
+        accessory: { title: 'Everyday Carry Bag', detail: 'Structured Recycled Canvas' }
+      }
+    },
+    {
+      mood: 'Weekend Lounge',
+      name: 'Quiet Sunday Hearth',
+      occasion: 'Rainy afternoons, reading nooks, and slow breakfasts.',
+      palette: ['#EADBC8', '#BCA37F', '#1F2923', '#433D3C'],
+      items: {
+        top: { title: 'Textured Crewneck', detail: 'Oatmeal Wool Blend' },
+        bottom: { title: 'Relaxed Chinos', detail: 'Brushed Washed Sand' },
+        shoes: { title: 'Suede Everyday Sneakers', detail: 'Oiled Mocha Suede' },
+        accessory: { title: 'Classic Watch', detail: 'Brushed Steel & Leather' }
+      }
+    },
+    {
+      mood: 'Euro Riviera',
+      name: 'Dusk Terrace Aperitivo',
+      occasion: 'Warm patio dinners, spritz moments, and golden light.',
+      palette: ['#F6F2EA', '#D0826B', '#1B352A', '#2D2825'],
+      items: {
+        top: { title: 'Camp-Collar Silk Shirt', detail: 'Sage & Olive Pattern' },
+        bottom: { title: 'Cotton Drawstring Pant', detail: 'Bone Ecru Twill' },
+        shoes: { title: 'Burnished Penny Loafer', detail: 'Burgundy Saddle Leather' },
+        accessory: { title: 'Woven Belt', detail: 'Braided Jute & Brass' }
+      }
+    }
+  ];
+
+  const RECIPES_DATABASE = [
+    {
+      id: 1,
+      title: 'Warm Truffled White Bean & Leek Toast',
+      time: '15 min',
+      tags: ['under20', 'vegetarian'],
+      cal: '410 kcal',
+      protein: '16g',
+      carbs: '48g',
+      fat: '14g',
+      pairing: 'Pair with cold sencha green tea or mineral sparkling water.',
+      img: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=600&q=80',
+      ingredients: ['Country sourdough bread', 'Cannellini beans', '1 fresh leek', 'Cold-pressed olive oil'],
+      steps: [
+        'Slice country sourdough into thick slabs and toast until golden and crisp.',
+        'Thinly slice the leek; gently saute in olive oil over low heat until sweet and tender.',
+        'Add cannellini beans with flaky sea salt, black pepper, and fresh thyme.',
+        'Spoon warm beans over toasted sourdough and finish with a drizzle of olive oil.'
+      ]
+    },
+    {
+      id: 2,
+      title: 'Crispy Lemon Dill Salmon with Garlic Orzo',
+      time: '25 min',
+      tags: ['highprotein'],
+      cal: '540 kcal',
+      protein: '38g',
+      carbs: '42g',
+      fat: '20g',
+      pairing: 'Pair with chilled Sauvignon Blanc or iced Meyer lemon tonic.',
+      img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?auto=format&fit=crop&w=600&q=80',
+      ingredients: ['Wild Alaskan salmon filet', 'Orzo pasta', 'Fresh baby spinach', 'Organic lemon'],
+      steps: [
+        'Boil orzo in salted water until al dente; stir in fresh baby spinach and olive oil.',
+        'Season salmon filet skin with sea salt; sear skin-side down in a hot pan for 5 minutes.',
+        'Flip gently and finish with butter, fresh minced garlic, and sliced lemon rounds.',
+        'Serve salmon over the warm orzo with plenty of fresh torn dill.'
+      ]
+    },
+    {
+      id: 3,
+      title: 'Mediterranean Green Goddess Quinoa Bowl',
+      time: '18 min',
+      tags: ['under20', 'vegetarian', 'highprotein'],
+      cal: '430 kcal',
+      protein: '22g',
+      carbs: '55g',
+      fat: '12g',
+      pairing: 'Pair with steeped herbal chamomile or ginger mint tea.',
+      img: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=80',
+      ingredients: ['Organic quinoa', 'Shelled edamame', 'Sliced Persian cucumbers', 'Tahini herb dressing'],
+      steps: [
+        'Fluff pre-cooked warm quinoa with a dash of lemon juice and sea salt.',
+        'Layer shelled edamame, sliced crisp cucumbers, and avocado slices.',
+        'Whisk tahini, lemon juice, garlic, water, and parsley into a velvety dressing.',
+        'Drizzle herb dressing generously over bowl and garnish with toasted sesame seeds.'
+      ]
+    }
+  ];
+
+  let currentStyleIndex = 0;
+  let breathTimer = null;
+  let audioCtx = null;
+  let db = STATE;
+  let deferredInstallPrompt = null;
+  let onboardingStep = 0;
+
+  const playClickSound = (freq = 440) => {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.08);
+    } catch(e){}
+  };
+
+  const loadStorage = () => {
+    try {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (!stored) { db = JSON.parse(JSON.stringify(STATE)); return; }
+      const parsed = JSON.parse(stored);
+      // Merge saved data with defaults so older backups never break newer screens.
+      db = {
+        ...JSON.parse(JSON.stringify(STATE)),
+        ...parsed,
+        tasks: { ...STATE.tasks, ...(parsed.tasks || {}) },
+        habits: Array.isArray(parsed.habits) ? parsed.habits : JSON.parse(JSON.stringify(STATE.habits)),
+        wishlist: Array.isArray(parsed.wishlist) ? parsed.wishlist : [],
+        savedInspo: Array.isArray(parsed.savedInspo) ? parsed.savedInspo : [],
+        waterGlasses: Array.isArray(parsed.waterGlasses) ? parsed.waterGlasses : [...STATE.waterGlasses]
+      };
+    } catch (e) {
+      db = JSON.parse(JSON.stringify(STATE));
+    }
+  };
+
+  const commitStorage = () => {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+    catch (e) { toast('Storage is full. Export a backup before continuing.'); }
+    updateDashboardMetrics();
+  };
+
+  const toggleTheme = () => {
+    db.darkMode = !db.darkMode;
+    commitStorage();
+    applyTheme();
+    playClickSound(520);
+    toast(db.darkMode ? 'Midnight Editorial mode enabled.' : 'Daylight Cream mode enabled.');
+  };
+
+  const applyTheme = () => {
+    document.body.classList.toggle('dark-mode', !!db.darkMode);
+    document.getElementById('themeIcon').textContent = db.darkMode ? '☀' : '☾';
+  };
+
+  const toast = (msg) => {
+    const el = document.getElementById('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(el._timer);
+    el._timer = setTimeout(() => el.classList.remove('show'), 2200);
+  };
+
+  const switchView = (viewName, btnEl) => {
+    const target = document.getElementById('view-' + viewName);
+    if (!target) { toast('That section is not available yet.'); return; }
+    playClickSound(360);
+    document.querySelectorAll('.view-panel').forEach(p => {
+      p.classList.remove('active');
+      p.setAttribute('aria-hidden', 'true');
+    });
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      b.classList.remove('active');
+      b.removeAttribute('aria-current');
+    });
+    target.classList.add('active');
+    target.setAttribute('aria-hidden', 'false');
+    const autoBtn = btnEl || Array.from(document.querySelectorAll('.tab-btn')).find(b =>
+      b.textContent.trim().toLowerCase() === viewName.toLowerCase() ||
+      (viewName === 'mydaymade' && b.textContent.trim().toLowerCase() === 'vault')
+    );
+    if (autoBtn) { autoBtn.classList.add('active'); autoBtn.setAttribute('aria-current', 'page'); }
+    const nav = document.querySelector('.app-tabs');
+    if (nav && autoBtn && window.matchMedia('(max-width: 980px)').matches) {
+      autoBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  };
+
+  const toggleVaultMenu = () => {
+    const menu = document.getElementById('vaultPopover');
+    const trigger = document.getElementById('settingsTrigger');
+    if (!menu) return;
+    const isOpen = menu.classList.toggle('open');
+    if (trigger) trigger.setAttribute('aria-expanded', String(isOpen));
+  };
+
+  const renderStyle = () => {
+    const cur = STYLE_DATABASE[currentStyleIndex];
+    document.getElementById('capsuleMood').textContent = cur.mood;
+    document.getElementById('capsuleName').textContent = cur.name;
+    document.getElementById('capsuleOccasion').textContent = cur.occasion;
+
+    document.getElementById('slot-top').textContent = cur.items.top.title;
+    document.getElementById('detail-top').textContent = cur.items.top.detail;
+
+    document.getElementById('slot-bottom').textContent = cur.items.bottom.title;
+    document.getElementById('detail-bottom').textContent = cur.items.bottom.detail;
+
+    document.getElementById('slot-shoes').textContent = cur.items.shoes.title;
+    document.getElementById('detail-shoes').textContent = cur.items.shoes.detail;
+
+    document.getElementById('slot-accessory').textContent = cur.items.accessory.title;
+    document.getElementById('detail-accessory').textContent = cur.items.accessory.detail;
+
+    document.getElementById('capsulePalette').innerHTML = cur.palette.map(hex => `
+      <div class="color-dot" style="background:${hex}" title="Hex: ${hex}" onclick="App.copyHex('${hex}')"></div>
+    `).join('');
+  };
+
+  const shuffleStyle = () => {
+    playClickSound(480);
+    currentStyleIndex = (currentStyleIndex + 1) % STYLE_DATABASE.length;
+    renderStyle();
+    toast('Capsule aesthetic shuffled.');
+  };
+
+  const cycleWardrobeSlot = (slotKey) => {
+    playClickSound(420);
+    const nextStyle = STYLE_DATABASE[(currentStyleIndex + 1) % STYLE_DATABASE.length];
+    document.getElementById('slot-' + slotKey).textContent = nextStyle.items[slotKey].title;
+    document.getElementById('detail-' + slotKey).textContent = nextStyle.items[slotKey].detail;
+    toast(`Rotated ${slotKey} piece.`);
+  };
+
+  const setWeatherVibe = (vibe, btn) => {
+    playClickSound(380);
+    document.querySelectorAll('.weather-pill').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('metricWeather').textContent = vibe;
+    toast(`Wardrobe calibrated for ${vibe}`);
+  };
+
+  const copyHex = (hex) => {
+    navigator.clipboard?.writeText(hex);
+    playClickSound(600);
+    toast(`Copied ${hex} to clipboard.`);
+  };
+
+  const saveCurrentStyleToInspo = () => {
+    playClickSound(500);
+    const cur = STYLE_DATABASE[currentStyleIndex];
+    db.savedInspo.unshift({
+      title: cur.name,
+      cat: 'Style',
+      detail: `${cur.items.top.title} + ${cur.items.bottom.title}`
+    });
+    commitStorage();
+    renderInspoShelf();
+    toast('Look saved to My Daymade Archive.');
+  };
+
+  const renderFood = (items) => {
+    const container = document.getElementById('recipesGrid');
+    container.innerHTML = items.map(r => `
+      <div class="card recipe-card">
+        <img src="${r.img}" alt="${r.title}" onclick="App.openRecipeModal(${r.id})">
+        <span class="badge">${r.time}</span>
+        <h3 style="font-size:22px;margin:8px 0 4px;cursor:pointer" onclick="App.openRecipeModal(${r.id})">${r.title}</h3>
+        <div class="recipe-macros">
+          <span>${r.cal}</span>
+          <span>${r.protein} Protein</span>
+          <span>${r.carbs} Carbs</span>
+        </div>
+        <div class="pairing-note">${r.pairing}</div>
+        <div style="margin-top:auto;padding-top:16px;display:flex;gap:8px">
+          <button class="btn sm" onclick='App.exportIngredients(${JSON.stringify(r.ingredients)})'>＋ Add to Market</button>
+          <button class="btn sm secondary" onclick="App.openRecipeModal(${r.id})">Instructions</button>
+        </div>
+      </div>
+    `).join('');
+  };
+
+  const filterFood = (type, btn) => {
+    playClickSound(340);
+    document.querySelectorAll('.filter-chip').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filtered = type === 'all' ? RECIPES_DATABASE : RECIPES_DATABASE.filter(r => r.tags.includes(type));
+    renderFood(filtered);
+  };
+
+  const searchPantry = (val) => {
+    const q = val.toLowerCase().trim();
+    const matches = RECIPES_DATABASE.filter(r => 
+      r.title.toLowerCase().includes(q) || 
+      r.ingredients.some(ing => ing.toLowerCase().includes(q))
+    );
+    renderFood(matches);
+  };
+
+  const exportIngredients = (ingredients) => {
+    playClickSound(580);
+    ingredients.forEach(item => {
+      db.tasks.Q4.push({ text: item, done: false });
+    });
+    commitStorage();
+    renderTasks();
+    toast('Ingredients synced into Market Planner (Q4).');
+  };
+
+  const openRecipeModal = (id) => {
+    playClickSound(440);
+    const r = RECIPES_DATABASE.find(x => x.id === id);
+    if (!r) return;
+    const box = document.getElementById('modalContent');
+    box.innerHTML = `
+      <span class="badge">${r.time} • ${r.cal}</span>
+      <h2 style="font:34px var(--serif);color:var(--green);margin:8px 0 16px">${r.title}</h2>
+      <img src="${r.img}" style="width:100%;height:220px;object-fit:cover;border-radius:2px;margin-bottom:16px">
+      
+      <h4 style="font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green)">Required Provisions:</h4>
+      <ul style="font-size:13px;padding-left:18px;color:var(--muted)">
+        ${r.ingredients.map(i => `<li>${i}</li>`).join('')}
+      </ul>
+
+      <h4 style="font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--green);margin-top:20px">Preparation Steps:</h4>
+      <ol style="font-size:13px;padding-left:18px;line-height:1.7;color:var(--ink)">
+        ${r.steps.map(s => `<li>${s}</li>`).join('')}
+      </ol>
+      <button class="btn sm" style="margin-top:16px" onclick="App.exportIngredients(${JSON.stringify(r.ingredients)});App.closeModal()">Export Ingredients & Close</button>
+    `;
+    document.getElementById('appModal').classList.add('open');
+  };
+
+  const showLookModal = (idx) => {
+    playClickSound(440);
+    const looks = [
+      { title: 'Everyday Essentials', text: 'Start with a comfortable tee, straight-leg denim, clean sneakers, and a layer you can throw on year-round. Adjust the fit and proportions to your own taste.' },
+      { title: 'Modern Streetwear', text: 'Build around relaxed layers, practical outerwear, and a strong sneaker. Balance oversized pieces with cleaner shapes so the outfit feels intentional.' },
+      { title: 'Smart & Tailored', text: 'Use a structured jacket, versatile trousers, and simple shoes for a polished look that works across classes, work, and evenings out.' }
+    ];
+    const item = looks[idx];
+    const box = document.getElementById('modalContent');
+    box.innerHTML = `
+      <span class="badge">Lookbook Fabric Analysis</span>
+      <h2 style="font:34px var(--serif);color:var(--green);margin:8px 0 16px">${item.title}</h2>
+      <p style="font-size:14px;color:var(--muted);line-height:1.8">${item.text}</p>
+      <button class="btn sm" style="margin-top:16px" onclick="App.closeModal()">Close Study</button>
+    `;
+    document.getElementById('appModal').classList.add('open');
+  };
+
+  const closeModal = () => {
+    playClickSound(300);
+    document.getElementById('appModal').classList.remove('open');
+  };
+
+  const toggleBreathwork = () => {
+    const ball = document.getElementById('breatheBall');
+    const btn = document.getElementById('breathBtn');
+
+    if (breathTimer) {
+      clearInterval(breathTimer);
+      breathTimer = null;
+      ball.classList.remove('expand');
+      ball.textContent = 'Inhale';
+      btn.textContent = 'Begin Reset';
+      playClickSound(300);
+      toast('Breathwork session concluded.');
+      return;
+    }
+
+    playClickSound(520);
+    btn.textContent = 'Stop Session';
+    let phase = 0;
+    const runCycle = () => {
+      if (phase === 0) {
+        ball.classList.add('expand');
+        ball.textContent = 'Inhale (4s)';
+        phase = 1;
+      } else if (phase === 1) {
+        ball.textContent = 'Hold (7s)';
+        phase = 2;
+      } else {
+        ball.classList.remove('expand');
+        ball.textContent = 'Exhale (8s)';
+        phase = 0;
+      }
+    };
+    runCycle();
+    breathTimer = setInterval(runCycle, 4000);
+    toast('Breathwork active. Inhale through the nose.');
+  };
+
+  const renderHabits = () => {
+    const host = document.getElementById('habitTableBody');
+    host.innerHTML = db.habits.map((h, hIdx) => `
+      <tr>
+        <td>${h.name}</td>
+        ${h.checks.map((chk, dIdx) => `
+          <td><input type="checkbox" class="habit-check" ${chk ? 'checked' : ''} onchange="App.toggleHabitDay(${hIdx}, ${dIdx})"></td>
+        `).join('')}
+      </tr>
+    `).join('');
+  };
+
+  const toggleHabitDay = (hIdx, dIdx) => {
+    playClickSound(480);
+    db.habits[hIdx].checks[dIdx] = !db.habits[hIdx].checks[dIdx];
+    commitStorage();
+  };
+
+  const addHabit = (e) => {
+    e.preventDefault();
+    const inp = document.getElementById('newHabitInput');
+    const val = inp.value.trim();
+    if (!val) return;
+    playClickSound(520);
+    db.habits.push({ name: val, checks: [false,false,false,false,false,false,false] });
+    inp.value = '';
+    commitStorage();
+    renderHabits();
+    toast('Habit added to matrix.');
+  };
+
+  const toggleWater = (idx) => {
+    playClickSound(640);
+    db.waterGlasses[idx] = !db.waterGlasses[idx];
+    commitStorage();
+    renderWater();
+  };
+
+  const renderWater = () => {
+    const glasses = document.querySelectorAll('.glass');
+    glasses.forEach((g, idx) => {
+      g.classList.toggle('full', db.waterGlasses[idx]);
+    });
+    const count = db.waterGlasses.filter(Boolean).length;
+    document.getElementById('waterLabel').textContent = `${count} of 4 done`;
+    document.getElementById('metricWater').textContent = `${count}/4 Glasses`;
+  };
+
+  const saveJournal = (val) => {
+    db.journal = val;
+    commitStorage();
+  };
+
+  const shuffleJournalPrompt = () => {
+    playClickSound(420);
+    const p = PROMPTS[Math.floor(Math.random() * PROMPTS.length)];
+    document.getElementById('journalPromptHeading').textContent = p.title;
+    document.getElementById('journalPromptSub').textContent = p.sub;
+    toast('Journal prompt refreshed.');
+  };
+
+  const renderCalendar = () => {
+    const days = [
+      { name: 'Mon', num: 28 }, { name: 'Tue', num: 29 }, { name: 'Wed', num: 30 },
+      { name: 'Thu', num: 31 }, { name: 'Fri', num: '01' }, { name: 'Sat', num: '02' }, { name: 'Sun', num: '03' }
+    ];
+    const host = document.getElementById('calendarStrip');
+    host.innerHTML = days.map((d, i) => `
+      <div class="cal-day ${i === db.selectedDayIndex ? 'today' : ''}" onclick="App.selectCalendarDay(${i})">
+        <div class="cal-name">${d.name}</div>
+        <div class="cal-num">${d.num}</div>
+        <div class="cal-dot"></div>
+      </div>
+    `).join('');
+  };
+
+  const selectCalendarDay = (i) => {
+    playClickSound(360);
+    db.selectedDayIndex = i;
+    commitStorage();
+    renderCalendar();
+  };
+
+  const renderTasks = () => {
+    ['Q1', 'Q2', 'Q3', 'Q4'].forEach(qKey => {
+      const list = db.tasks[qKey] || [];
+      const container = document.getElementById('list' + qKey);
+      const countEl = document.getElementById('count' + qKey);
+
+      countEl.textContent = `${list.filter(t => t.done).length}/${list.length}`;
+      container.innerHTML = list.map((t, idx) => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="App.toggleTask('${qKey}', ${idx})">
+          <span>${t.text}</span>
+          <button class="task-del" onclick="App.deleteTask('${qKey}', ${idx})">×</button>
+        </div>
+      `).join('');
+    });
+  };
+
+  const toggleTask = (qKey, idx) => {
+    playClickSound(460);
+    db.tasks[qKey][idx].done = !db.tasks[qKey][idx].done;
+    commitStorage();
+    renderTasks();
+  };
+
+  const deleteTask = (qKey, idx) => {
+    playClickSound(260);
+    db.tasks[qKey].splice(idx, 1);
+    commitStorage();
+    renderTasks();
+  };
+
+  const addTask = (e, qKey) => {
+    e.preventDefault();
+    const inp = document.getElementById('input' + qKey);
+    const val = inp.value.trim();
+    if (!val) return;
+    playClickSound(520);
+    db.tasks[qKey].push({ text: val, done: false });
+    inp.value = '';
+    commitStorage();
+    renderTasks();
+    toast('Task added.');
+  };
+
+  const renderResetChecklist = () => {
+    const items = [
+      'Clear and wipe down workspace surfaces',
+      'Inbox Zero: archive newsletters and star priority replies',
+      'Plan 3 key nourishing meals for the week ahead',
+      'Fresh linens and bedroom ventilation'
+    ];
+    document.getElementById('resetList').innerHTML = items.map(txt => `
+      <label class="reset-item"><input type="checkbox" onchange="App.updateResetProgress()"> <span>${txt}</span></label>
+    `).join('');
+  };
+
+  const updateResetProgress = () => {
+    playClickSound(540);
+    toast('Sunday ritual step checked off.');
+  };
+
+  const renderWishlist = () => {
+    const container = document.getElementById('wishlistContainer');
+    let total = 0;
+
+    if (!db.wishlist.length) {
+      container.innerHTML = '<p class="subhead" style="font-size:13px">Your wishlist is empty.</p>';
+      document.getElementById('totalWishBudget').textContent = '0 USD Total';
+      return;
+    }
+
+    container.innerHTML = db.wishlist.map((item, idx) => {
+      total += Number(item.price);
+      return `
+        <div class="wishlist-item">
+          <div style="background:var(--sage-light);width:45px;height:45px;display:grid;place-items:center;font-weight:700;color:var(--green)">
+            ${item.cat[0]}
+          </div>
+          <div>
+            <strong style="font-size:14px;color:var(--green)">${item.title}</strong>
+            <div style="font-size:11px;color:var(--muted)">${item.cat}</div>
+          </div>
+          <div class="price-tag">${item.price} USD</div>
+          <button class="task-del" onclick="App.removeWishItem(${idx})">×</button>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('totalWishBudget').textContent = `${total} USD Total`;
+  };
+
+  const addWishItem = (e) => {
+    e.preventDefault();
+    const title = document.getElementById('wishTitle').value.trim();
+    const price = document.getElementById('wishPrice').value.trim();
+    const cat = document.getElementById('wishCat').value;
+
+    playClickSound(520);
+    db.wishlist.push({ id: Date.now(), title, price, cat });
+    document.getElementById('wishTitle').value = '';
+    document.getElementById('wishPrice').value = '';
+    commitStorage();
+    renderWishlist();
+    toast('Item committed to wishlist.');
+  };
+
+  const removeWishItem = (idx) => {
+    playClickSound(280);
+    db.wishlist.splice(idx, 1);
+    commitStorage();
+    renderWishlist();
+    toast('Item removed from wishlist.');
+  };
+
+  const renderInspoShelf = () => {
+    const container = document.getElementById('inspoArchiveShelf');
+    if (!db.savedInspo.length) {
+      container.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)">No inspirations archived yet.</div>';
+      return;
+    }
+    container.innerHTML = db.savedInspo.map((s, idx) => `
+      <div class="card">
+        <span class="badge">${s.cat}</span>
+        <h4 style="margin:10px 0 4px;font-size:16px;color:var(--green)">${s.title}</h4>
+        <p style="font-size:11px;color:var(--muted);margin:0 0 12px">${s.detail}</p>
+        <button class="btn sm secondary" onclick="App.removeInspo(${idx})">Remove</button>
+      </div>
+    `).join('');
+  };
+
+  const removeInspo = (idx) => {
+    playClickSound(280);
+    db.savedInspo.splice(idx, 1);
+    commitStorage();
+    renderInspoShelf();
+    toast('Archived idea removed.');
+  };
+
+  const renderExplore = () => {
+    const cards = [
+      { tag: 'Nature Walk', title: 'Forest Bathing & Audio Silence', desc: 'Leave headphones behind. Spend 45 minutes walking in natural silence.', img: 'https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=700&q=80' },
+      { tag: 'Craft', title: 'Ceramic Hand-Building', desc: 'Spend an afternoon shaping pinch pots from stoneware clay.', img: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=700&q=80' },
+      { tag: 'Botanicals', title: 'Ikebana Floral Styling', desc: 'Arranging seasonal stems and negative space.', img: 'https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80' }
+    ];
+    document.getElementById('exploreGrid').innerHTML = cards.map(c => `
+      <div class="explore-card" style="background-image:url('${c.img}')">
+        <div class="explore-content">
+          <span class="badge" style="background:var(--cream);color:var(--green)">${c.tag}</span>
+          <h4>${c.title}</h4>
+          <p>${c.desc}</p>
+        </div>
+      </div>
+    `).join('');
+  };
+
+  const updateDashboardMetrics = () => {
+    const taskGroups = db.tasks && typeof db.tasks === 'object' ? Object.values(db.tasks) : [];
+    const all = taskGroups.flatMap(group => Array.isArray(group) ? group : []);
+    const done = all.filter(task => task && task.done).length;
+    const water = Array.isArray(db.waterGlasses) ? db.waterGlasses : [];
+    const waterDone = water.filter(Boolean).length;
+    const saved = Array.isArray(db.savedInspo) ? db.savedInspo.length : 0;
+    const total = all.length + water.length;
+    const completed = done + waterDone;
+    const pct = total ? Math.round(completed / total * 100) : 0;
+    const setText = (id, value) => { const el = document.getElementById(id); if (el) el.textContent = value; };
+    setText('metricTasks', `${done}/${all.length}`);
+    setText('metricWater', `${waterDone}/${water.length} Glasses`);
+    setText('metricSaved', `${saved} Items`);
+    setText('dailyProgressLabel', `${pct}% complete`);
+    setText('dailyProgressDetail', `${completed} of ${total} check-ins complete`);
+    const bar = document.getElementById('dailyProgressBar');
+    if (bar) { bar.style.width = `${pct}%`; bar.setAttribute('aria-valuenow', String(pct)); }
+  };
+
+  const exportData = () => {
+    const blob = new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'lifeedit_backup.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast('Workspace archive exported.');
+  };
+
+  const importData = (evt) => {
+    const file = evt.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const imported = JSON.parse(e.target.result);
+        if (!imported || typeof imported !== 'object' || Array.isArray(imported)) throw new Error('Invalid backup');
+        const defaults = JSON.parse(JSON.stringify(STATE));
+        db = {
+          ...defaults,
+          ...imported,
+          tasks: { ...defaults.tasks, ...(imported.tasks && typeof imported.tasks === 'object' ? imported.tasks : {}) },
+          habits: Array.isArray(imported.habits) ? imported.habits : defaults.habits,
+          wishlist: Array.isArray(imported.wishlist) ? imported.wishlist : defaults.wishlist,
+          savedInspo: Array.isArray(imported.savedInspo) ? imported.savedInspo : defaults.savedInspo,
+          waterGlasses: Array.isArray(imported.waterGlasses) ? imported.waterGlasses : defaults.waterGlasses
+        };
+        commitStorage();
+        init();
+        toast('Workspace restored.');
+      } catch (err) {
+        alert('This backup could not be read. Please choose a Lifeedit .json backup.');
+      } finally {
+        evt.target.value = '';
+      }
+    };
+    reader.readAsText(file);
+  };
+
+  const clearAllData = () => {
+    if (confirm('Reset workspace back to original defaults?')) {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+  };
+
+  document.addEventListener('click', e => {
+    const pop = document.getElementById('vaultPopover');
+    const trigger = document.getElementById('settingsTrigger');
+    if (pop && trigger && !pop.contains(e.target) && !trigger.contains(e.target)) {
+      pop.classList.remove('open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const pop = document.getElementById('vaultPopover');
+    const trigger = document.getElementById('settingsTrigger');
+    if (pop) pop.classList.remove('open');
+    if (trigger) { trigger.setAttribute('aria-expanded', 'false'); trigger.focus(); }
+    const modal = document.querySelector('.modal-overlay[style*="display: flex"], .modal-overlay.open');
+    if (modal && typeof closeModal === 'function') closeModal();
+  });
+
+  const intentionKey = () => { const d = new Date(); const y = d.getFullYear(); const m = String(d.getMonth()+1).padStart(2,'0'); const day = String(d.getDate()).padStart(2,'0'); return `lifeedit_daily_intention_${y}-${m}-${day}`; };
+  const saveDailyIntention = () => {
+    const field = document.getElementById('dailyIntention');
+    const status = document.getElementById('intentionStatus');
+    const value = field ? field.value.trim() : '';
+    if (!value) { if (status) status.textContent = 'Add a small intention first.'; return; }
+    try { localStorage.setItem(intentionKey(), value); } catch (e) { if (status) status.textContent = 'Browser storage is unavailable right now.'; return; }
+    if (status) status.textContent = 'Saved for today ✓';
+  };
+
+  const profileOptions = {
+    style: ['Menswear','Womenswear','Unisex','A mix of everything','Prefer not to say'],
+    wardrobe: ['T-shirts','Shirts','Hoodies & sweatshirts','Sweaters & knits','Jeans','Trousers','Shorts','Joggers','Jackets & coats','Sneakers','Formal shoes','Accessories'],
+    fit: ['Baggy / oversized','Relaxed','Regular','Slim / fitted','A mix, depending on the outfit'],
+    aesthetic: ['Casual everyday','Streetwear','Smart casual','Minimal','Sporty','Classic / timeless','Workwear','Outdoor / utility','I like experimenting']
+  };
+  const getProfile = () => db.profile || { style:'A mix of everything', wardrobe:[], fit:'Relaxed', aesthetic:[], topSize:'', bottomSize:'', shoeSize:'', colorPreference:'No preference' };
+  const choiceMarkup = (name, values, selected, type='radio') => `<div class="choice-grid">${values.map((v,i)=>`<label class="choice-card"><input type="${type}" name="${name}" value="${v.replace(/"/g,'&quot;')}" ${type==='radio' ? (selected===v?'checked':'') : ((selected||[]).includes(v)?'checked':'')}><span>${v}<b aria-hidden="true">${type==='radio'?(selected===v?'✓':'') : ((selected||[]).includes(v)?'✓':'＋')}</b></span></label>`).join('')}</div>`;
+  const openPreferences = (force=true) => {
+    onboardingStep=0;
+    renderOnboarding(force);
+  };
+  const refreshGreeting = () => {
+    const el=document.getElementById('todayGreeting'); if(!el)return;
+    const hour=new Date().getHours(); const greeting=hour<12?'Good morning':hour<18?'Good afternoon':'Good evening';
+    const name=(db.profile?.displayName||'').trim(); el.textContent=name?`${greeting}, ${name}.`:`${greeting}.`;
+  };
+  const showWelcome = () => {
+    let overlay=document.getElementById('lifeeditOnboarding');
+    if(!overlay){overlay=document.createElement('div');overlay.id='lifeeditOnboarding';overlay.className='onboarding-backdrop';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');document.body.appendChild(overlay);}
+    overlay.innerHTML=`<section class="welcome-panel"><div class="onboarding-brand"><span class="mini-mark"><svg viewBox="0 0 600 600"><path fill="#F0D3AE" d="M284 276 C246 264 179 157 112 145 C51 134 29 205 45 270 C60 333 119 352 177 329 C222 311 254 285 282 298 C303 308 276 326 243 340 C194 361 168 389 181 435 C195 486 247 480 278 440 C305 405 303 350 323 350 C343 350 337 399 328 435 C315 489 350 528 391 508 C438 485 432 428 408 385 C390 353 369 327 385 316 C401 306 432 328 464 335 C520 349 562 319 559 278 C555 228 510 205 464 219 C422 231 394 264 369 257 C346 251 363 213 383 181 C411 137 402 88 366 78 C319 64 289 101 290 147 C291 190 314 259 284 276 Z"/></svg></span>lifeedit</div><p class="welcome-kicker" style="margin:30px 0 0">A little more you, every day</p><h1 class="welcome-title">Make room for<br><em>your kind of life.</em></h1><p class="welcome-copy">A calmer space for your style, routines, plans, and everyday inspiration. First, how would you like to come in?</p><div class="welcome-actions"><button class="welcome-choice" onclick="App.continueAsGuest()"><span><strong>Continue as a guest</strong><small>Get started on this device, no account needed.</small></span><span class="arrow">→</span></button><button class="welcome-choice" onclick="App.chooseAccount()"><span><strong>Continue with an account</strong><small>Set up an account profile for your experience.</small></span><span class="arrow">→</span></button></div></section>`;
+  };
+  const continueAsGuest = () => { db.launchChoice='guest'; commitStorage(); openPreferences(true); };
+  const chooseAccount = () => {
+    const overlay=document.getElementById('lifeeditOnboarding'); if(!overlay)return;
+    overlay.querySelector('.welcome-panel').innerHTML=`<div class="onboarding-brand"><span class="mini-mark"><svg viewBox="0 0 600 600"><path fill="#F0D3AE" d="M284 276 C246 264 179 157 112 145 C51 134 29 205 45 270 C60 333 119 352 177 329 C222 311 254 285 282 298 C303 308 276 326 243 340 C194 361 168 389 181 435 C195 486 247 480 278 440 C305 405 303 350 323 350 C343 350 337 399 328 435 C315 489 350 528 391 508 C438 485 432 428 408 385 C390 353 369 327 385 316 C401 306 432 328 464 335 C520 349 562 319 559 278 C555 228 510 205 464 219 C422 231 394 264 369 257 C346 251 363 213 383 181 C411 137 402 88 366 78 C319 64 289 101 290 147 C291 190 314 259 284 276 Z"/></svg></span>lifeedit</div><p class="welcome-kicker" style="margin:30px 0 0">Your account</p><h1 class="welcome-title">Welcome<br><em>back.</em></h1><p class="welcome-copy">Add your email to label your account profile. Account sign-in and cloud sync aren't connected in this preview yet, so your details stay on this device.</p><form class="welcome-form" onsubmit="App.continueWithAccount(event)"><input id="welcomeEmail" type="email" required autocomplete="email" placeholder="Email address"><button class="btn" type="submit">Continue →</button><button class="onboarding-skip" type="button" onclick="App.showWelcome()">← Back</button></form></section>`;
+  };
+  const continueWithAccount = (event) => { event.preventDefault(); const email=document.getElementById('welcomeEmail')?.value.trim(); if(!email)return; db.launchChoice='account-profile'; db.accountEmail=email; commitStorage(); openPreferences(true); };
+  const renderOnboarding = (show=true) => {
+    let overlay=document.getElementById('lifeeditOnboarding');
+    if(!overlay){overlay=document.createElement('div');overlay.id='lifeeditOnboarding';overlay.className='onboarding-backdrop';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-modal','true');overlay.setAttribute('aria-labelledby','onboardingTitle');document.body.appendChild(overlay);}
+    if(!show){overlay.remove();return;}
+    const p=getProfile();
+    const steps=[
+      `<span class="eyebrow">LET'S PERSONALIZE YOUR STYLE</span><h2 id="onboardingTitle">First, what feels<br><em>like you?</em></h2><p class="onboarding-intro">Choose how you'd like outfit ideas to be tailored. This is about the clothes and style you want to see — not a label you have to fit.</p><div class="onboarding-field"><label>What should we call you? <span style="font-weight:400;color:var(--muted)">(optional)</span></label><input id="profileDisplayName" maxlength="40" autocomplete="given-name" placeholder="Your first name" value="${(p.displayName||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)"></div><div class="onboarding-field"><label>Which style range should we focus on?</label>${choiceMarkup('profileStyle',profileOptions.style,p.style)}</div><div class="onboarding-field"><label>What kind of looks do you usually like?</label>${choiceMarkup('profileAesthetic',profileOptions.aesthetic,p.aesthetic,'checkbox')}</div>`,
+      `<span class="eyebrow">YOUR ACTUAL WARDROBE</span><h2 id="onboardingTitle">What do you<br><em>already own?</em></h2><p class="onboarding-intro">Pick the pieces you wear most. We'll use these to make suggestions feel realistic and easy to put together.</p><div class="onboarding-field"><label>Choose everything that applies</label>${choiceMarkup('profileWardrobe',profileOptions.wardrobe,p.wardrobe,'checkbox')}</div>`,
+      `<span class="eyebrow">FIT COMES FIRST</span><h2 id="onboardingTitle">How do you like<br><em>your clothes to fit?</em></h2><p class="onboarding-intro">We'll use your preferred fit when suggesting silhouettes and outfit combinations.</p><div class="onboarding-field"><label>Your usual fit</label>${choiceMarkup('profileFit',profileOptions.fit,p.fit)}</div><div class="onboarding-field"><label>Most common sizes <span style="font-weight:400;color:var(--muted)">(optional)</span></label><div class="onboarding-selects"><label>Top size<select id="profileTopSize"><option value="">Choose size</option>${['XXS','XS','S','M','L','XL','XXL','3XL','Varies'].map(x=>`<option ${p.topSize===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Bottom size<select id="profileBottomSize"><option value="">Choose size</option>${['XXS','XS','S','M','L','XL','XXL','3XL','Varies','28','30','32','34','36','38','40','42'].map(x=>`<option ${p.bottomSize===x?'selected':''}>${x}</option>`).join('')}</select></label><label>Shoe size<select id="profileShoeSize"><option value="">Choose size</option>${Array.from({length:23},(_,i)=>String(i+4)).map(x=>`<option ${p.shoeSize===x?'selected':''}>${x}</option>`).join('')}<option ${p.shoeSize==='Varies'?'selected':''}>Varies</option></select></label></div><p class="onboarding-hint">Sizes are optional and stay on this device.</p></div>`,
+      `<span class="eyebrow">ONE LAST DETAIL</span><h2 id="onboardingTitle">Make it feel<br><em>like your style.</em></h2><p class="onboarding-intro">A few finishing touches help us keep recommendations closer to what you'd actually wear.</p><div class="onboarding-field"><label>Colors you tend to reach for</label><select id="profileColors" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)">${['No preference','Neutrals','Earth tones','Dark colors','Bright colors','Pastels','Mostly monochrome'].map(x=>`<option ${p.colorPreference===x?'selected':''}>${x}</option>`).join('')}</select></div><div class="onboarding-field"><label>Anything else?</label><input id="profileNotes" maxlength="180" placeholder="e.g. I need outfits for school and weekends" value="${(p.notes||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:var(--white);color:var(--ink)"></div><p class="onboarding-hint">You can change every answer later in Settings.</p>`
+    ];
+    overlay.innerHTML=`<div class="onboarding-panel"><div class="onboarding-top"><div class="onboarding-brand"><span class="mini-mark"><svg viewBox="0 0 600 600"><path fill="#F0D3AE" d="M284 276 C246 264 179 157 112 145 C51 134 29 205 45 270 C60 333 119 352 177 329 C222 311 254 285 282 298 C303 308 276 326 243 340 C194 361 168 389 181 435 C195 486 247 480 278 440 C305 405 303 350 323 350 C343 350 337 399 328 435 C315 489 350 528 391 508 C438 485 432 428 408 385 C390 353 369 327 385 316 C401 306 432 328 464 335 C520 349 562 319 559 278 C555 228 510 205 464 219 C422 231 394 264 369 257 C346 251 363 213 383 181 C411 137 402 88 366 78 C319 64 289 101 290 147 C291 190 314 259 284 276 Z"/></svg></span>lifeedit</div>${db.profileComplete?'<button class="onboarding-close" aria-label="Close setup" onclick="App.closeOnboarding()">×</button>':''}</div><div class="onboarding-progress"><span style="width:${(onboardingStep+1)*25}%"></span></div>${steps[onboardingStep]}<div class="onboarding-footer"><span class="onboarding-step-label">STEP ${onboardingStep+1} OF 4</span><div class="onboarding-footer-actions">${onboardingStep===0?'<span class="onboarding-step-label">A few quick choices first</span>':'<button class="btn secondary sm" onclick="App.previousOnboardingStep()">Back</button>'}<button class="btn sm" onclick="App.nextOnboardingStep()">${onboardingStep===3?'Save my preferences':'Continue →'}</button></div></div></div>`;
+    overlay.querySelectorAll('input[type=checkbox]').forEach(el=>el.addEventListener('change',()=>{const label=el.nextElementSibling;if(label)label.querySelector('b').textContent=el.checked?'✓':'＋';}));
+  };
+  const collectProfileStep = () => {
+    const p=getProfile();
+    if(onboardingStep===0){p.displayName=document.getElementById('profileDisplayName')?.value.trim().slice(0,40)||'';p.style=document.querySelector('input[name="profileStyle"]:checked')?.value||p.style;p.aesthetic=Array.from(document.querySelectorAll('input[name="profileAesthetic"]:checked')).map(x=>x.value);}
+    if(onboardingStep===1)p.wardrobe=Array.from(document.querySelectorAll('input[name="profileWardrobe"]:checked')).map(x=>x.value);
+    if(onboardingStep===2){p.fit=document.querySelector('input[name="profileFit"]:checked')?.value||p.fit;p.topSize=document.getElementById('profileTopSize')?.value||'';p.bottomSize=document.getElementById('profileBottomSize')?.value||'';p.shoeSize=document.getElementById('profileShoeSize')?.value||'';}
+    if(onboardingStep===3){p.colorPreference=document.getElementById('profileColors')?.value||p.colorPreference;p.notes=document.getElementById('profileNotes')?.value||'';}
+    db.profile=p;return p;
+  };
+  const nextOnboardingStep=()=>{collectProfileStep();if(onboardingStep<3){onboardingStep++;renderOnboarding();}else{db.profileComplete=true;commitStorage();renderOnboarding(false);refreshGreeting();updateProfileSummary();toast('Your style profile is ready.');}};
+  const previousOnboardingStep=()=>{collectProfileStep();onboardingStep=Math.max(0,onboardingStep-1);renderOnboarding();};
+  const closeOnboarding=()=>{if(db.profileComplete){renderOnboarding(false);}else{skipOnboarding();}};
+  const skipOnboarding=()=>{db.profileComplete=true;db.profile=db.profile||getProfile();commitStorage();renderOnboarding(false);updateProfileSummary();};
+  const updateProfileSummary=()=>{const el=document.getElementById('profileSummary');if(!el)return;const p=getProfile();el.innerHTML=`<div><span class="eyebrow">YOUR STYLE PROFILE</span><h3>${p.style||'Style preferences'} · ${p.fit||'Relaxed'} fit</h3><p>${(p.aesthetic||[]).join(' · ')||'Add your preferred aesthetics'}${p.wardrobe?.length?' · '+p.wardrobe.length+' wardrobe categories':''}</p></div><button class="btn sm" onclick="App.openPreferences()">Edit preferences</button>`;};
+  const downloadAppFile=()=>{const html='<!doctype html>\n'+document.documentElement.outerHTML;const blob=new Blob([html],{type:'text/html'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='lifeedit-app.html';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);toast('Your Lifeedit app file is downloading.');};
+  const installApp=async()=>{deferredInstallPrompt=deferredInstallPrompt||window.__lifeeditInstallPrompt||null;if(deferredInstallPrompt){deferredInstallPrompt.prompt();const result=await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;toast(result?.outcome==='accepted'?'Lifeedit installation started.':'Installation cancelled.');}else{const note=document.getElementById('installNote');if(note)note.textContent='To install: use Chrome or Edge on HTTPS and choose Install from the browser address bar or menu. On iPhone, open in Safari, tap Share, then Add to Home Screen.';toast('See the install instructions on this page.');}};
+
+  const init = () => {
+    loadStorage();
+    const intention = document.getElementById('dailyIntention');
+    if (intention) {
+      let todayIntention = '';
+      try {
+        todayIntention = localStorage.getItem(intentionKey()) || '';
+        if (!todayIntention) {
+          const legacy = localStorage.getItem('lifeedit_daily_intention') || '';
+          if (legacy) { todayIntention = legacy; localStorage.setItem(intentionKey(), legacy); }
+        }
+      } catch (e) {}
+      intention.value = todayIntention;
+    }
+    const now = new Date();
+    const dateEl = document.getElementById('todayDate');
+    const greetingEl = document.getElementById('todayGreeting');
+    if (dateEl) dateEl.textContent = now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
+    if (greetingEl) {
+      const hour = now.getHours();
+      const firstName = (db.profile && db.profile.displayName ? db.profile.displayName : '').trim();
+      const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+      greetingEl.textContent = firstName ? `${greeting}, ${firstName}.` : `${greeting}.`; 
+    }
+    applyTheme();
+    renderStyle();
+    renderFood(RECIPES_DATABASE);
+    renderHabits();
+    renderWater();
+    renderCalendar();
+    renderTasks();
+    renderResetChecklist();
+    renderExplore();
+    renderWishlist();
+    renderInspoShelf();
+    if (document.getElementById('journalNote')) {
+      document.getElementById('journalNote').value = db.journal || '';
+    }
+    updateDashboardMetrics();
+    updateProfileSummary();
+    if (!db.profileComplete) setTimeout(() => { if(!db.launchChoice) showWelcome(); else renderOnboarding(true); }, 0);
+  };
+
+  return {
+    init,
+    saveDailyIntention,
+    switchView,
+    toggleTheme,
+    toggleVaultMenu,
+    shuffleStyle,
+    cycleWardrobeSlot,
+    setWeatherVibe,
+    copyHex,
+    saveCurrentStyleToInspo,
+    filterFood,
+    searchPantry,
+    exportIngredients,
+    openRecipeModal,
+    showLookModal,
+    closeModal,
+    toggleBreathwork,
+    toggleHabitDay,
+    addHabit,
+    toggleWater,
+    saveJournal,
+    shuffleJournalPrompt,
+    selectCalendarDay,
+    toggleTask,
+    deleteTask,
+    addTask,
+    updateResetProgress,
+    addWishItem,
+    removeWishItem,
+    removeInspo,
+    exportData,
+    importData,
+    clearAllData,
+    openPreferences, nextOnboardingStep, previousOnboardingStep, closeOnboarding, skipOnboarding, showWelcome, continueAsGuest, chooseAccount, continueWithAccount,
+    installApp, downloadAppFile
+  };
+})();
+
+window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); window.__lifeeditInstallPrompt = event; });
+document.addEventListener('DOMContentLoaded', () => { App.init(); if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+</script>
+</body>
+</html>

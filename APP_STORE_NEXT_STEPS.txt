@@ -1,0 +1,29 @@
+LIFEEDIT — iOS APP STORE BUILD STARTER
+
+WHAT THIS PACKAGE DOES
+- Keeps the current Lifeedit web app as the shared UI.
+- Adds Capacitor configuration for a native iOS shell.
+- Includes a GitHub Actions workflow that runs on a hosted macOS runner and compiles an iOS Simulator build.
+
+IMPORTANT LIMITS
+- A simulator build is not an App Store release build.
+- App Store distribution requires Apple signing/provisioning and an App Store Connect setup.
+- The current email option is a local profile placeholder, NOT real authentication. Do not present it as a working account system yet.
+- Guest data currently lives on the device/browser storage. Clearing app data can remove it.
+
+WINDOWS WORKFLOW
+1. Create a private GitHub repository and upload the contents of this folder.
+2. In the repository, open Actions and run the “iOS simulator build” workflow (or push to main).
+3. The workflow uses a hosted macOS runner to create a simulator build artifact. This validates the iOS wrapper; it does not publish to the App Store.
+4. For a signed release, configure Apple Developer signing and App Store Connect upload through a managed macOS build service or a Mac.
+
+NEXT PRODUCT WORK
+- Implement real Supabase Auth with anonymous guest sessions and account linking.
+- Persist profile data securely and add row-level security policies.
+- Add account recovery, privacy policy, account deletion, and data export.
+- Test on real iPhones before App Store submission.
+
+BUNDLE ID
+com.lifeedit.app
+
+Do not change the bundle ID after creating the App Store Connect app record unless you intentionally want a different app identity.
